@@ -62,7 +62,7 @@ export default function Header() {
             {LABELS.lang}
           </button>
           <Link
-            href="/rezervasyon"
+            href="/#rezervasyon"
             className="rounded-full bg-ember px-5 py-2 text-sm font-semibold text-sumi transition-colors hover:bg-ember-bright"
           >
             {LABELS.reserve}
@@ -142,7 +142,7 @@ export default function Header() {
                   {LABELS.lang}
                 </button>
                 <Link
-                  href="/rezervasyon"
+                  href="/#rezervasyon"
                   onClick={() => setOpen(false)}
                   className="rounded-full bg-ember px-6 py-3 text-center text-sm font-semibold text-sumi"
                 >

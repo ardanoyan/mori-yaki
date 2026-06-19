@@ -1,70 +1,53 @@
 import Link from "next/link";
 import Wordmark from "./Wordmark";
-import { nav, site } from "@/lib/site";
+import { site } from "@/lib/site";
+
+const footLinks = [
+  { href: "/#concept", label: "Konsept" },
+  { href: "/#menu", label: "Menü" },
+  { href: "/#ziyaret", label: "Ziyaret" },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-sumi-2">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-[1.2fr_1fr_1fr] md:py-20">
-        <div>
-          <Wordmark />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-ash">
-            Ateşin ruhu, doğanın sesi. Robata ateşi ve usta eli sushi, Sarıyer.
-          </p>
-          <p className="mt-6 font-jp text-2xl text-ember-core/80">森焼</p>
-        </div>
-
-        <nav aria-label="Alt menü" className="flex flex-col gap-3">
-          <h2 className="mb-1 text-xs font-semibold uppercase tracking-widest text-ash/70">
-            Keşfet
-          </h2>
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm text-washi/90 transition-colors hover:text-ember-bright"
+    <footer className="border-t border-line pb-10 pt-[clamp(56px,8vh,90px)]">
+      <div className="wrap">
+        <div className="flex flex-wrap items-end justify-between gap-8">
+          <div className="flex items-center gap-3">
+            <Wordmark className="[&_img]:h-10 md:[&_img]:h-12" />
+            <span className="font-jp text-2xl text-ember-bright">森焼</span>
+          </div>
+          <nav
+            aria-label="Alt menü"
+            className="flex flex-wrap gap-7 text-[0.76rem] uppercase tracking-[0.14em] text-ash"
+          >
+            {footLinks.map((l) => (
+              <Link key={l.href} href={l.href} className="hover:text-washi">
+                {l.label}
+              </Link>
+            ))}
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-washi"
             >
-              {item.tr}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex flex-col gap-3">
-          <h2 className="mb-1 text-xs font-semibold uppercase tracking-widest text-ash/70">
-            Ziyaret
-          </h2>
-          <p className="text-sm leading-relaxed text-washi/90">
-            {site.addressTr}
-          </p>
-          <a
-            href={site.phoneHref}
-            className="text-sm text-washi/90 transition-colors hover:text-ember-bright"
-          >
-            {site.phone}
-          </a>
-          <a
-            href={`mailto:${site.email}`}
-            className="text-sm text-washi/90 transition-colors hover:text-ember-bright"
-          >
-            {site.email}
-          </a>
-          <a
-            href={site.instagram}
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm text-washi/90 transition-colors hover:text-ember-bright"
-          >
-            Instagram
-          </a>
+              Instagram
+            </a>
+          </nav>
         </div>
-      </div>
 
-      <div className="border-t border-line">
-        <div className="wrap flex flex-col gap-2 py-6 text-xs text-ash/70 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} Mori Yaki. Tüm hakları saklıdır.</p>
-          <Link href="/kvkk" className="transition-colors hover:text-washi">
-            KVKK Aydınlatma Metni
-          </Link>
+        <div className="mt-[clamp(40px,6vh,64px)] flex flex-wrap justify-between gap-4 border-t border-line pt-7 text-[0.74rem] tracking-[0.04em] text-ash/55">
+          <span>
+            © {new Date().getFullYear()} Mori Yaki · Japon Ocakbaşı &amp; Suşi ·
+            Sarıyer / İstanbul
+          </span>
+          <span className="flex flex-wrap gap-x-5 gap-y-1">
+            <span>Ateşin ve denizin buluştuğu yer.</span>
+            <Link href="/kvkk" className="hover:text-washi">
+              KVKK
+            </Link>
+          </span>
         </div>
       </div>
     </footer>

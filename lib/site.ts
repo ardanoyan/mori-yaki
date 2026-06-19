@@ -15,13 +15,18 @@ export const site = {
   mapUrl: "https://maps.google.com/?q=Mori+Yaki+Sariyer+Istanbul",
 } as const;
 
-/** Primary nav. hrefs are locale-agnostic; Phase 3 prefixes the locale. */
+/**
+ * Primary nav. Matches the prototype's single-page landing: anchors to the
+ * home sections. Dedicated routes (/menu, /hikaye, ...) arrive in Phase 4 and
+ * are linked from in-section CTAs. hrefs use "/#id" so they resolve from any
+ * page. Phase 3 prefixes the locale.
+ */
 export const nav = [
-  { href: "/menu", tr: "Menü", en: "Menu" },
-  { href: "/hikaye", tr: "Hikaye", en: "Story" },
-  { href: "/galeri", tr: "Galeri", en: "Gallery" },
-  { href: "/rezervasyon", tr: "Rezervasyon", en: "Reservation" },
-  { href: "/iletisim", tr: "İletişim", en: "Contact" },
+  { href: "/#concept", tr: "Konsept", en: "Concept" },
+  { href: "/#imza", tr: "İmza", en: "Signature" },
+  { href: "/#menu", tr: "Menü", en: "Menu" },
+  { href: "/#atmosfer", tr: "Atmosfer", en: "Atmosphere" },
+  { href: "/#ziyaret", tr: "Ziyaret", en: "Visit" },
 ] as const;
 
 /** Prefilled WhatsApp deep link (Phase 5 reservation form extends this). */

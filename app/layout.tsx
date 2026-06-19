@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Fraunces, Manrope, Shippori_Mincho } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/motion/SmoothScroll";
+import Loader from "@/components/motion/Loader";
+import Ambient from "@/components/motion/Ambient";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
@@ -47,6 +49,8 @@ export default function RootLayout({
       className={`${fraunces.variable} ${manrope.variable} ${shippori.variable}`}
     >
       <body>
+        <Loader />
+        <Ambient />
         <SmoothScroll>
           <Header />
           <main className="pb-16 md:pb-0">{children}</main>
