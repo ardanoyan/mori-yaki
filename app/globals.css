@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Mori Yaki design tokens (locked, per CLAUDE.md section 2).
+  Do not invent new colors or fonts.
+*/
+@theme {
+  /* Colors */
+  --color-sumi: #0d0a09;
+  --color-sumi-2: #14100e;
+  --color-sumi-3: #1c1714;
+  --color-washi: #efe7da;
+  --color-ash: #9d8f80;
+  --color-line: rgba(58, 47, 40, 0.5);
+  --color-ember-deep: #b8350f;
+  --color-ember: #e6531c;
+  --color-ember-bright: #ff8a3d;
+  --color-ember-core: #ffd6a0;
+  --color-sea: #4d8c86;
+  --color-sea-bright: #76b5ae;
+
+  /* Fonts: next/font sets the --font-* vars; we chain system fallbacks.
+     Shippori Mincho self-hosts the latin subset, so kanji fall back to a
+     platform mincho face, which keeps the look consistent cross-platform. */
+  --font-display: var(--font-fraunces), "Hoefler Text", Georgia, serif;
+  --font-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-jp: var(--font-shippori), "Hiragino Mincho ProN", "Yu Mincho",
+    "MS Mincho", serif;
+
+  /* Motion */
+  --ease-mori: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-mori: 1240px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* Gutter helper used by section wrappers */
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gutter: clamp(20px, 5vw, 56px);
+  }
+
+  html {
+    background: var(--color-sumi);
+    color: var(--color-washi);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--color-sumi);
+    color: var(--color-washi);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* Lenis smooth scroll: required base styles */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  /* Visible keyboard focus everywhere (quality gate) */
+  :focus-visible {
+    outline: 2px solid var(--color-ember-bright);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-sumi);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* Page gutter container */
+  .wrap {
+    width: 100%;
+    max-width: var(--container-mori);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-jp {
+    font-family: var(--font-jp);
+  }
+
+  /* Ember text accent */
+  .text-glow {
+    text-shadow: 0 0 28px rgba(230, 83, 28, 0.45);
+  }
+}
+
+/* Reduced motion: honored globally; components also branch in JS. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

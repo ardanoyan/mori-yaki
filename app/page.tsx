@@ -1,65 +1,59 @@
 import Image from "next/image";
+import Link from "next/link";
+import hero from "@/public/assets/gallery/interior-counter-flowers.jpeg";
 
+/**
+ * Phase 1 placeholder home. Verifies tokens, fonts, smooth scroll, and the
+ * Header/Footer/MobileBar shell render correctly. Phase 2 replaces this with
+ * the full prototype port (Hero video, Marquee, ConceptDuo, SignatureGrid...).
+ */
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <>
+      <section className="relative flex min-h-screen items-center overflow-hidden">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src={hero}
+          alt=""
+          fill
           priority
+          placeholder="blur"
+          className="object-cover opacity-40"
+          sizes="100vw"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+        <div className="absolute inset-0 bg-gradient-to-t from-sumi via-sumi/70 to-sumi/30" />
+
+        <div className="wrap relative">
+          <p className="font-jp text-2xl text-ember-core/80">森焼</p>
+          <h1 className="mt-4 max-w-[14ch] font-display text-5xl font-light leading-[0.95] text-washi md:text-8xl">
+            Ateşin ruhu, <span className="text-ember text-glow">doğanın</span> sesi.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 max-w-md text-lg text-ash">
+            Sarıyer'de robata ateşi ve usta eli sushi. Ocakbaşı samimiyeti,
+            közün karakteri.
           </p>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <Link
+              href="/rezervasyon"
+              className="rounded-full bg-ember px-7 py-3 text-sm font-semibold text-sumi transition-colors hover:bg-ember-bright"
+            >
+              Rezervasyon
+            </Link>
+            <Link
+              href="/menu"
+              className="rounded-full border border-line px-7 py-3 text-sm font-semibold text-washi transition-colors hover:border-ember"
+            >
+              Menüyü gör
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="wrap py-24">
+        <p className="max-w-2xl font-display text-2xl font-light leading-snug text-washi/90 md:text-3xl">
+          Phase 1 iskelet hazır: jetonlar, fontlar, akıcı kaydırma ve
+          Header / Footer / MobileBar. Tam ana sayfa portu Phase 2'de gelir.
+        </p>
+      </section>
+    </>
   );
 }
