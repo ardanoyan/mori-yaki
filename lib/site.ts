@@ -22,7 +22,7 @@ export const site = {
  * page. Phase 3 prefixes the locale.
  */
 export const nav = [
-  { href: "/#concept", key: "concept" },
+  { href: "/hikaye", key: "story" },
   { href: "/#imza", key: "signature" },
   { href: "/#menu", key: "menu" },
   { href: "/#atmosfer", key: "atmosphere" },

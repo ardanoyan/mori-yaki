@@ -8,7 +8,7 @@ export default function Footer() {
   const f = useTranslations("Footer");
   const year = new Date().getFullYear();
   const footLinks = nav.filter((l) =>
-    ["concept", "menu", "visit"].includes(l.key)
+    ["story", "menu", "visit"].includes(l.key)
   );
 
   return (
