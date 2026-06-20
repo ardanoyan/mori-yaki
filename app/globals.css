@@ -604,6 +604,9 @@
     font-size: clamp(2.1rem, 4vw, 3.1rem);
     line-height: 1;
     font-variation-settings: "opsz" 100;
+    /* Tabular figures (Nothing "number-tabular"): the count-up and stats keep
+       a fixed width per digit, so the 4.6 animation never jitters. */
+    font-variant-numeric: tabular-nums;
   }
   .stat .v em {
     font-style: italic;
