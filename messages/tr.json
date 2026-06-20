@@ -131,8 +131,29 @@
     "sariyerNote": "Boğaz'ın hemen üstünde, Sarıyer'deki ilk Mori Yaki. İkinci şube açıldığında bu sayfa lokasyon seçimine dönüşecek.",
     "sariyerEyebrow": "Lokasyon · Sarıyer"
   },
+  "Story": {
+    "eyebrow": "Hikaye",
+    "title": "Her şey közle başlar.",
+    "lead": "Mori Yaki bir ocakbaşı. Merkezde binchotan közü, etrafında suşi tezgahı ve bar. Japon disiplinini İstanbul'un enerjisiyle aynı sofraya koyuyoruz.",
+    "s1Kicker": "Köz",
+    "s1Title": "Köz, malzemenin en dürüst hali.",
+    "s1Body": "Binchotan, neredeyse dumansız yanan bir Japon mangal kömürü. Yüksek ısı, temiz alev. Balığı ve eti mühürler, içini sulu bırakır, dışına ince bir is tadı verir. Ateşi zorlamıyoruz, ateş pişiriyor.",
+    "s2Kicker": "Açık Mutfak",
+    "s2Title": "Mutfak ortada. Ateş, dekor değil.",
+    "s2Body": "Ocakbaşı salonun merkezinde. Şişlerin közde dönüşünü, dumanı, cızırtıyı masandan görürsün. Pişirmek bir gösteri değil ama izlemesi keyifli.",
+    "s3Kicker": "Ateş & Deniz",
+    "s3Title": "İki mutfak, tek ateşin etrafında.",
+    "s3Body": "Bir yanda robata: levrek, karides, bonfile, miso patlıcan. Diğer yanda tezgah: günün balığı, modern roller, sashimi. Aynı sofrada, paylaşmak için.",
+    "s4Kicker": "Şef Eli",
+    "s4Title": "Elle, sabırla, tek tek.",
+    "s4Body": "Her şiş elle diziliyor, her roll tek tek şekilleniyor. Acelesi olmayan bir mutfak. İyi olan, beklemeye değer.",
+    "closing": "Gerisi masada.",
+    "cta": "Masa ayırt"
+  },
   "Meta": {
     "homeTitle": "Mori Yaki · Japon Ocakbaşı & Suşi · Sarıyer İstanbul",
-    "homeDescription": "İstanbul'un ilk Japon ocakbaşı konsepti. Binchotan közünde mühürlenen deniz ürünleri ve usta ellerde şekillenen suşi. Sarıyer."
+    "homeDescription": "İstanbul'un ilk Japon ocakbaşı konsepti. Binchotan közünde mühürlenen deniz ürünleri ve usta ellerde şekillenen suşi. Sarıyer.",
+    "storyTitle": "Hikaye · Mori Yaki",
+    "storyDescription": "Köz, açık mutfak ve şefin eli. Binchotan ateşinde robata ve usta ellerde suşi. Mori Yaki'nin hikayesi."
   }
 }

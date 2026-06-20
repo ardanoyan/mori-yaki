@@ -131,8 +131,29 @@
     "sariyerNote": "The first Mori Yaki, right above the Bosphorus in Sarıyer. When the second branch opens, this page becomes a location selector.",
     "sariyerEyebrow": "Location · Sarıyer"
   },
+  "Story": {
+    "eyebrow": "Story",
+    "title": "It all starts with the ember.",
+    "lead": "Mori Yaki is an ocakbaşı. Binchotan coal at the centre, the sushi counter and bar around it. Japanese discipline at the same table as Istanbul's energy.",
+    "s1Kicker": "The Coal",
+    "s1Title": "Coal is the most honest ingredient.",
+    "s1Body": "Binchotan is a Japanese charcoal that burns almost without smoke. High heat, a clean flame. It seals fish and meat, keeps the inside juicy, leaves a thin trace of smoke outside. We don't push the fire; the fire cooks.",
+    "s2Kicker": "Open Kitchen",
+    "s2Title": "The kitchen is in the middle. Fire is not decor.",
+    "s2Body": "The grill sits at the centre of the room. You watch the skewers turn over coal, the smoke, the sizzle, from your table. Cooking isn't a show, but it is good to watch.",
+    "s3Kicker": "Fire & Sea",
+    "s3Title": "Two kitchens, around one fire.",
+    "s3Body": "On one side robata: sea bass, prawns, tenderloin, miso eggplant. On the other the counter: the day's fish, modern rolls, sashimi. At one table, to share.",
+    "s4Kicker": "The Chef's Hand",
+    "s4Title": "By hand, with patience, one by one.",
+    "s4Body": "Every skewer is set by hand, every roll shaped one at a time. A kitchen in no hurry. What is good is worth the wait.",
+    "closing": "The rest is at the table.",
+    "cta": "Reserve a table"
+  },
   "Meta": {
     "homeTitle": "Mori Yaki · Japanese Ocakbaşı & Sushi · Sarıyer Istanbul",
-    "homeDescription": "Istanbul's first Japanese ocakbaşı concept. Seafood seared over binchotan coal and sushi shaped by master hands. Sarıyer."
+    "homeDescription": "Istanbul's first Japanese ocakbaşı concept. Seafood seared over binchotan coal and sushi shaped by master hands. Sarıyer.",
+    "storyTitle": "Story · Mori Yaki",
+    "storyDescription": "Coal, the open kitchen and the chef's hand. Robata over binchotan fire and sushi by master hands. The Mori Yaki story."
   }
 }
