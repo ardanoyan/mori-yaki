@@ -5,6 +5,7 @@ import Reveal from "@/components/motion/Reveal";
 import MaskText from "@/components/motion/MaskText";
 import Drift from "@/components/motion/Drift";
 import MagneticButton from "@/components/motion/MagneticButton";
+import DragonBackdrop from "@/components/motion/DragonBackdrop";
 import skewers from "@/public/assets/dishes/dish-robata-skewer-platter.jpeg";
 import nigiri from "@/public/assets/dishes/dish-seared-tuna-nigiri.jpeg";
 import counterForest from "@/public/assets/gallery/interior-counter-forest-window.jpeg";
@@ -40,23 +41,31 @@ export default async function HikayePage({ params }: Props) {
 
   return (
     <>
-      {/* Editorial hero: one giant heading moment, slow rhythm. */}
+      {/* Editorial hero: one giant heading moment, the gold dragon watching
+          over it, slow rhythm. */}
       <section
-        className="wrap"
-        style={{ paddingTop: "clamp(150px,20vh,240px)", paddingBottom: "clamp(40px,8vh,90px)" }}
+        className="relative overflow-hidden"
+        style={{ paddingTop: "clamp(150px,20vh,240px)", paddingBottom: "clamp(56px,10vh,120px)" }}
       >
-        <Reveal className="eyebrow">
-          <span className="num">物</span>
-          <span>{t("eyebrow")}</span>
-        </Reveal>
-        <MaskText>
-          <h1 className="h2" style={{ maxWidth: "16ch" }}>
-            {t("title")}
-          </h1>
-        </MaskText>
-        <Reveal className="lead" as="div">
-          {t("lead")}
-        </Reveal>
+        <DragonBackdrop
+          className="-right-[14%] top-[8%] w-[min(640px,72vw)] md:-right-[3%] md:top-[2%]"
+          opacity={0.14}
+          drift={90}
+        />
+        <div className="wrap relative">
+          <Reveal className="eyebrow">
+            <span className="num">物</span>
+            <span>{t("eyebrow")}</span>
+          </Reveal>
+          <MaskText>
+            <h1 className="h2" style={{ maxWidth: "15ch" }}>
+              {t("title")}
+            </h1>
+          </MaskText>
+          <Reveal className="lead" as="div">
+            {t("lead")}
+          </Reveal>
+        </div>
       </section>
 
       {sections.map((s) => (
@@ -109,12 +118,17 @@ export default async function HikayePage({ params }: Props) {
         </section>
       ))}
 
-      {/* Closing moment + reservation. */}
+      {/* Closing moment + reservation, dragon rising behind it. */}
       <section
-        className="wrap"
+        className="relative overflow-hidden"
         style={{ paddingTop: "clamp(40px,6vh,80px)", paddingBottom: "clamp(96px,16vh,180px)" }}
       >
-        <div className="border-t border-line pt-[clamp(40px,7vh,80px)]">
+        <DragonBackdrop
+          className="left-1/2 top-1/2 w-[min(420px,60vw)] -translate-x-1/2 -translate-y-1/2"
+          opacity={0.08}
+          drift={50}
+        />
+        <div className="wrap relative border-t border-line pt-[clamp(40px,7vh,80px)]">
           <MaskText>
             <p
               className="font-display italic text-washi"

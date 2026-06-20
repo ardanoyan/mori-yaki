@@ -6,6 +6,7 @@ import ConceptDuo from "@/components/ConceptDuo";
 import SignatureGrid from "@/components/SignatureGrid";
 import MenuPreview from "@/components/MenuPreview";
 import Atmosphere from "@/components/Atmosphere";
+import PhotoStrip from "@/components/PhotoStrip";
 import TheList from "@/components/TheList";
 import VisitReservation from "@/components/VisitReservation";
 
@@ -25,6 +26,7 @@ export default async function Home({
       <SignatureGrid locale={locale} />
       <MenuPreview locale={locale} />
       <Atmosphere />
+      <PhotoStrip />
       <TheList />
       <VisitReservation />
     </>

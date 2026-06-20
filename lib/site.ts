@@ -23,9 +23,9 @@ export const site = {
  */
 export const nav = [
   { href: "/hikaye", key: "story" },
+  { href: "/#imza", key: "signature" },
   { href: "/#menu", key: "menu" },
   { href: "/#atmosfer", key: "atmosphere" },
-  { href: "/galeri", key: "gallery" },
   { href: "/#ziyaret", key: "visit" },
 ] as const;
 
