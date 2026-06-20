@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 /**
  * On-brand placeholder for IA routes that are fully built in later phases
@@ -16,6 +17,7 @@ export default function PagePlaceholder({
   title: string;
   note: string;
 }) {
+  const c = useTranslations("Common");
   return (
     <section className="band" style={{ paddingTop: "clamp(140px,18vh,220px)" }}>
       <div className="wrap">
@@ -26,7 +28,7 @@ export default function PagePlaceholder({
         <h1 className="h2">{title}</h1>
         <p className="lead">{note}</p>
         <Link href="/" className="ghost-link mt-10 inline-flex">
-          <span aria-hidden="true">←</span> Ana sayfa
+          <span aria-hidden="true">←</span> {c("backHome")}
         </Link>
       </div>
     </section>

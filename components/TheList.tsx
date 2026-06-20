@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import Reveal from "./motion/Reveal";
 import MaskText from "./motion/MaskText";
 
@@ -9,6 +10,7 @@ import MaskText from "./motion/MaskText";
  * For now it gives optimistic feedback so the section is fully interactive.
  */
 export default function TheList() {
+  const t = useTranslations("List");
   const [done, setDone] = useState(false);
 
   return (
@@ -16,21 +18,17 @@ export default function TheList() {
       <div className="wrap list-inner">
         <Reveal className="pulse">
           <span className="dot" />
-          <span>Genişliyoruz</span>
+          <span>{t("pulse")}</span>
         </Reveal>
         <Reveal>
           <MaskText>
             <h2>
-              İkinci durak <em>yolda.</em>
+              {t("titleLead")} <em>{t("titleEm")}</em>
             </h2>
           </MaskText>
         </Reveal>
         <Reveal as="div">
-          <p>
-            Mori Yaki şehrin yeni bir noktasına taşınıyor. Aynı ateş, aynı
-            deniz, yeni bir adres. Açılış listesine gir, ilk rezervasyon ve özel
-            davet senin olsun.
-          </p>
+          <p>{t("p")}</p>
         </Reveal>
 
         <Reveal className="list-form" as="div">
@@ -41,21 +39,26 @@ export default function TheList() {
               setDone(true);
             }}
           >
-            <input type="text" placeholder="Ad" aria-label="Ad" required />
+            <input
+              type="text"
+              placeholder={t("namePh")}
+              aria-label={t("namePh")}
+              required
+            />
             <input
               type="email"
-              placeholder="E-posta"
-              aria-label="E-posta"
+              placeholder={t("emailPh")}
+              aria-label={t("emailPh")}
               required
             />
             <button className="btn" type="submit">
-              {done ? "Listedesin 火" : "Listeye katıl"}
+              {done ? `${t("btnDone")} 火` : t("btn")}
             </button>
           </form>
         </Reveal>
 
         <Reveal className="list-note" as="div">
-          Sadece açılış ve özel davetler için. İstediğin an çıkarsın.
+          {t("note")}
         </Reveal>
       </div>
     </section>

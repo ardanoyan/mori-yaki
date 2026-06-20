@@ -1,5 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import logo from "@/public/assets/brand/logo-mori-yaki-dragon.jpg";
 
 /**
@@ -9,10 +10,11 @@ import logo from "@/public/assets/brand/logo-mori-yaki-dragon.jpg";
  * client is the ideal replacement (tracked in reference/mori-content.md gaps).
  */
 export default function Wordmark({ className = "" }: { className?: string }) {
+  const t = useTranslations("Nav");
   return (
     <Link
       href="/"
-      aria-label="Mori Yaki, ana sayfa"
+      aria-label={t("home")}
       className={`inline-flex items-center ${className}`}
     >
       <Image

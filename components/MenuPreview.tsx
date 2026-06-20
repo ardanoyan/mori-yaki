@@ -1,16 +1,23 @@
+import { useTranslations } from "next-intl";
 import Reveal from "./motion/Reveal";
 import MaskText from "./motion/MaskText";
+import { Link } from "@/i18n/navigation";
+import { menuColumns, robataRows, pick, type Dish } from "@/lib/content";
+import type { Locale } from "@/i18n/routing";
 
-function Dish({ name, desc, sig }: { name: string; desc: string; sig?: boolean }) {
+function DishRow({ dish, locale }: { dish: Dish; locale: Locale }) {
   return (
-    <div className={`dish${sig ? " sig" : ""}`}>
-      <span className="nm">{name}</span>
-      <span className="ds">{desc}</span>
+    <div className={`dish${dish.sig ? " sig" : ""}`}>
+      <span className="nm">{dish.name}</span>
+      <span className="ds">{pick(dish.desc, locale)}</span>
     </div>
   );
 }
 
-export default function MenuPreview() {
+export default function MenuPreview({ locale }: { locale: Locale }) {
+  const t = useTranslations("Menu");
+  const col = menuColumns;
+
   return (
     <section className="band" id="menu">
       <div className="wrap">
@@ -18,88 +25,70 @@ export default function MenuPreview() {
           <div>
             <Reveal className="eyebrow">
               <span className="num">参</span>
-              <span>Menü</span>
+              <span>{t("eyebrow")}</span>
             </Reveal>
             <Reveal>
               <MaskText>
-                <h2 className="h2">Sofradan birkaç başlık.</h2>
+                <h2 className="h2">{t("title")}</h2>
               </MaskText>
             </Reveal>
           </div>
           <Reveal as="span">
-            <a href="/menu" className="ghost-link">
-              Tam menü <span aria-hidden="true">→</span>
-            </a>
+            <Link href="/menu" className="ghost-link">
+              {t("cta")} <span aria-hidden="true">→</span>
+            </Link>
           </Reveal>
         </div>
 
         <div className="menu-grid">
           <Reveal className="menu-col" as="div">
             <h4>
-              <span>Mezeler</span> <span className="jp">前菜</span>
+              <span>{t("c1")}</span> <span className="jp">{col[0].jp}</span>
             </h4>
-            <Dish name="Edamame" desc="tütsülenmiş kaya tuzu" />
-            <Dish name="Crab Balls" desc="yengeç, çıtır" sig />
-            <Dish name="Atom" desc="shishito biberi" />
-            <Dish name="İkuralı Somon Dip" desc="somon havyarı" />
-            <Dish name="Ördek Gyoza" desc="hoisin sos" />
+            {col[0].dishes.map((d) => (
+              <DishRow key={d.name} dish={d} locale={locale} />
+            ))}
           </Reveal>
 
           <Reveal className="menu-col" as="div">
             <h4>
-              <span>Suşi &amp; Roller</span> <span className="jp">寿司</span>
+              <span>{t("c2")}</span> <span className="jp">{col[1].jp}</span>
             </h4>
-            <Dish name="Mori Roll" desc="imza, ocak dokunuşu" sig />
-            <Dish name="Ebi Snow" desc="karides, kar" sig />
-            <Dish name="Volcano Roll" desc="ateşli, acı" />
-            <Dish name="Spicy Tuna Maki" desc="ton, jalapeno" />
-            <Dish name="Et Nigiri" desc="mühürlenmiş et" />
+            {col[1].dishes.map((d) => (
+              <DishRow key={d.name} dish={d} locale={locale} />
+            ))}
           </Reveal>
 
           <Reveal className="menu-col" as="div">
             <h4 style={{ gridColumn: "1/-1" }}>
-              <span>Robata Şişler</span> <span className="jp">炭火串</span>
+              <span>{t("c3")}</span> <span className="jp">炭火串</span>
             </h4>
             <div className="robata-rows">
-              <div className="rrow">
-                <span className="cat">Denizden</span>
-                <span className="items">Levrek · Somon · Karides</span>
-              </div>
-              <div className="rrow">
-                <span className="cat">Tavuk</span>
-                <span className="items">Teriyaki Tavuk · Yuzu Tavuk · Kanat</span>
-              </div>
-              <div className="rrow">
-                <span className="cat">Et</span>
-                <span className="items">
-                  Teriyaki Bonfile · Şaşlık · Miso Patlıcan Kebabı 火
-                </span>
-              </div>
-              <div className="rrow">
-                <span className="cat">Sebze</span>
-                <span className="items">Mantar · Shishito · Miso Patlıcan</span>
-              </div>
+              {robataRows.map((r) => (
+                <div className="rrow" key={r.catKey}>
+                  <span className="cat">{t(r.catKey)}</span>
+                  <span className="items">{r.items}</span>
+                </div>
+              ))}
             </div>
           </Reveal>
 
           <Reveal className="menu-col" as="div">
             <h4>
-              <span>Ana Yemekler</span> <span className="jp">主菜</span>
+              <span>{t("c4")}</span> <span className="jp">{col[2].jp}</span>
             </h4>
-            <Dish name="Teriyaki Somon" desc="ızgara, teriyaki" />
-            <Dish name="Acılı Bonfile" desc="susamlı, acı" sig />
-            <Dish name="Teriyaki Dana Kaburga" desc="tatlı patates püresi" />
-            <Dish name="Yarım Ördek" desc="krep, hoisin" sig />
+            {col[2].dishes.map((d) => (
+              <DishRow key={d.name} dish={d} locale={locale} />
+            ))}
           </Reveal>
 
           <Reveal className="menu-col" as="div">
             <h4>
-              <span>İçkiler</span> <span className="jp">飲物</span>
+              <span>{t("c5")}</span> <span className="jp">{col[3].jp}</span>
             </h4>
-            <Dish name="İmza Kokteyller" desc="matcha, yuzu" />
-            <Dish name="Viski Seçkisi" desc="single malt" />
-            <Dish name="Sake" desc="sıcak / soğuk" />
-            <Dish name="Japon Birası" desc="draft" />
+            {col[3].dishes.map((d) => (
+              <DishRow key={d.name} dish={d} locale={locale} />
+            ))}
           </Reveal>
         </div>
       </div>

@@ -10,8 +10,8 @@ export const site = {
   whatsapp: "905330361697", // confirm with client that this matches phone
   email: "moriyakiistanbul@gmail.com",
   instagram: "https://www.instagram.com/moriistanbul/",
-  addressTr: "FSM Mah. Atatürk Cd. No:9/4, Armutlu, 34470, Sarıyer / İstanbul",
-  addressEn: "FSM Mah. Ataturk Cd. No:9/4, Armutlu, 34470, Sariyer / Istanbul",
+  addressTr: "FSM Mah. Atatürk Cd. No:9/4, 34470, Sarıyer / İstanbul",
+  addressEn: "FSM Mah. Ataturk Cd. No:9/4, 34470, Sariyer / Istanbul",
   mapUrl: "https://maps.google.com/?q=Mori+Yaki+Sariyer+Istanbul",
 } as const;
 
@@ -22,11 +22,11 @@ export const site = {
  * page. Phase 3 prefixes the locale.
  */
 export const nav = [
-  { href: "/#concept", tr: "Konsept", en: "Concept" },
-  { href: "/#imza", tr: "İmza", en: "Signature" },
-  { href: "/#menu", tr: "Menü", en: "Menu" },
-  { href: "/#atmosfer", tr: "Atmosfer", en: "Atmosphere" },
-  { href: "/#ziyaret", tr: "Ziyaret", en: "Visit" },
+  { href: "/#concept", key: "concept" },
+  { href: "/#imza", key: "signature" },
+  { href: "/#menu", key: "menu" },
+  { href: "/#atmosfer", key: "atmosphere" },
+  { href: "/#ziyaret", key: "visit" },
 ] as const;
 
 /** Prefilled WhatsApp deep link (Phase 5 reservation form extends this). */

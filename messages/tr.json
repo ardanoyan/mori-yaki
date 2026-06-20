@@ -1,0 +1,138 @@
+{
+  "Nav": {
+    "concept": "Konsept",
+    "signature": "İmza",
+    "menu": "Menü",
+    "atmosphere": "Atmosfer",
+    "visit": "Ziyaret",
+    "reserve": "Rezervasyon",
+    "menuLabel": "Menü",
+    "close": "Kapat",
+    "home": "Mori Yaki, ana sayfa"
+  },
+  "Hero": {
+    "eyebrow": "İstanbul'un ilk Japon ocakbaşı · Sarıyer",
+    "tag": "Ateşin ve denizin buluştuğu yer.",
+    "cta1": "Masa Ayırt",
+    "cta2": "Menüyü keşfet",
+    "scroll": "Kaydır"
+  },
+  "Concept": {
+    "eyebrow": "Konsept",
+    "title": "Ateş ve deniz, aynı sofrada.",
+    "lead": "Mori Yaki, geleneksel Japon ocakbaşı (robatayaki) kültürünü İstanbul'un ruhuyla buluşturuyor. Bir yanda binchotan közünde mühürlenen şişler, diğer yanda usta ellerde tek tek şekillenen suşi. İki mutfak, tek ateşin etrafında.",
+    "fireLabel": "Robata · Ocak",
+    "fireH": "Ateş",
+    "fireP": "Kömür ateşinde mühürlenen levrek, jumbo karides, teriyaki bonfile ve imza miso patlıcan kebabı. Japon kushiyaki geleneği, ocakbaşının dumanıyla.",
+    "seaLabel": "Suşi · Sashimi",
+    "seaH": "Deniz",
+    "seaP": "Günün taze balığı, modern roller ve sashimi seçkisi. Klasiklere ocakbaşı dokunuşu katan, paylaşılmak için tasarlanmış tabaklar.",
+    "note": "Açık mutfak ortada. Ateş gösterinin bir parçası, dekor değil."
+  },
+  "Signature": {
+    "eyebrow": "İmza Tabaklar",
+    "title": "Közün ve denizin imzası."
+  },
+  "Menu": {
+    "eyebrow": "Menü",
+    "title": "Sofradan birkaç başlık.",
+    "cta": "Tam menü",
+    "c1": "Mezeler",
+    "c2": "Suşi & Roller",
+    "c3": "Robata Şişler",
+    "c4": "Ana Yemekler",
+    "c5": "İçkiler",
+    "rSea": "Denizden",
+    "rChicken": "Tavuk",
+    "rMeat": "Et",
+    "rVeg": "Sebze"
+  },
+  "Atmosphere": {
+    "eyebrow": "Atmosfer",
+    "title": "Gece düşmeye başladığında.",
+    "lead": "Açık mutfağın közü, canlı müzik ve DJ ile buluşuyor. Bir öğle molası kadar sakin, bir cuma gecesi kadar canlı. Boğaz'ın hemen üstünde, Sarıyer'de.",
+    "s1": "Misafir puanı",
+    "s2": "Gün açık",
+    "s3": "Kapılar açılır",
+    "v1": "Açık mutfak · robata közü ortada",
+    "v2": "Canlı müzik & DJ setleri",
+    "v3": "Viski bar & imza kokteyller",
+    "v4": "Paylaşımlık sofra düzeni"
+  },
+  "List": {
+    "pulse": "Genişliyoruz",
+    "titleLead": "İkinci durak",
+    "titleEm": "yolda.",
+    "p": "Mori Yaki şehrin yeni bir noktasına taşınıyor. Aynı ateş, aynı deniz, yeni bir adres. Açılış listesine gir, ilk rezervasyon ve özel davet senin olsun.",
+    "namePh": "Ad",
+    "emailPh": "E-posta",
+    "btn": "Listeye katıl",
+    "btnDone": "Listedesin",
+    "note": "Sadece açılış ve özel davetler için. İstediğin an çıkarsın."
+  },
+  "Visit": {
+    "eyebrow": "Ziyaret & Rezervasyon",
+    "title": "Sizi bekliyoruz.",
+    "addr": "Adres",
+    "dir": "Yol tarifi al",
+    "hours": "Saatler",
+    "hoursValue": "Salı – Pazar · 16:00 – geç",
+    "closed": "Pazartesi kapalı",
+    "contact": "İletişim",
+    "wa": "WhatsApp ile de rezervasyon",
+    "social": "Sosyal"
+  },
+  "Reserve": {
+    "title": "Masa ayırt",
+    "p": "Birkaç saniye sürer. Talebinizi alır almaz size dönüş yaparız.",
+    "name": "Ad Soyad",
+    "namePh": "Adınız",
+    "date": "Tarih",
+    "guests": "Kişi",
+    "phone": "Telefon",
+    "btn": "Talebi gönder",
+    "btnSent": "Talebiniz alındı",
+    "guestsUnit": "kişi",
+    "guestsPlus": "6+ kişi"
+  },
+  "Footer": {
+    "rights": "Mori Yaki · Japon Ocakbaşı & Suşi · Sarıyer / İstanbul",
+    "tagline": "Ateşin ve denizin buluştuğu yer.",
+    "kvkk": "KVKK"
+  },
+  "Bar": {
+    "call": "Ara",
+    "whatsapp": "WhatsApp",
+    "whatsappMessage": "Merhaba, Mori Yaki için rezervasyon yapmak istiyorum."
+  },
+  "Common": {
+    "backHome": "Ana sayfa"
+  },
+  "Pages": {
+    "menuTitle": "Tam menü hazırlanıyor.",
+    "menuNote": "Mezeler, robata şişler, suşi bar ve tadım tabaklarının tamamı yakında burada. Şimdilik öne çıkanları ana sayfada görebilir, rezervasyon için bize ulaşabilirsiniz.",
+    "menuEyebrow": "Menü",
+    "hikayeTitle": "Ateş ve deniz, bir araya geliyor.",
+    "hikayeNote": "Binchotan közü, açık mutfak ve şefin eli. Mori Yaki'nin hikayesi yakında bu sayfada.",
+    "hikayeEyebrow": "Hikaye",
+    "galeriTitle": "Mekândan kareler.",
+    "galeriNote": "Açık mutfak, ocakbaşı ve sofralardan görüntüler yakında burada toplanacak.",
+    "galeriEyebrow": "Galeri",
+    "rezervasyonTitle": "Masanızı ayıralım.",
+    "rezervasyonNote": "Tam rezervasyon formu ve WhatsApp hızlı ayırtma yakında. Şimdilik ana sayfadaki formu kullanabilir ya da +90 533 036 16 97'den bize ulaşabilirsiniz.",
+    "rezervasyonEyebrow": "Rezervasyon",
+    "iletisimTitle": "Bize ulaşın.",
+    "iletisimNote": "FSM Mah. Atatürk Cd. No:9/4, Sarıyer / İstanbul. Telefon ve WhatsApp: +90 533 036 16 97. Detaylı iletişim sayfası yakında.",
+    "iletisimEyebrow": "İletişim",
+    "kvkkTitle": "Aydınlatma metni.",
+    "kvkkNote": "Kişisel verilerin korunmasına ilişkin aydınlatma metni hazırlanıyor ve yakında bu sayfada yayımlanacak.",
+    "kvkkEyebrow": "KVKK & GDPR",
+    "sariyerTitle": "Sarıyer.",
+    "sariyerNote": "Boğaz'ın hemen üstünde, Sarıyer'deki ilk Mori Yaki. İkinci şube açıldığında bu sayfa lokasyon seçimine dönüşecek.",
+    "sariyerEyebrow": "Lokasyon · Sarıyer"
+  },
+  "Meta": {
+    "homeTitle": "Mori Yaki · Japon Ocakbaşı & Suşi · Sarıyer İstanbul",
+    "homeDescription": "İstanbul'un ilk Japon ocakbaşı konsepti. Binchotan közünde mühürlenen deniz ürünleri ve usta ellerde şekillenen suşi. Sarıyer."
+  }
+}

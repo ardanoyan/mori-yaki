@@ -1,0 +1,138 @@
+{
+  "Nav": {
+    "concept": "Concept",
+    "signature": "Signature",
+    "menu": "Menu",
+    "atmosphere": "Atmosphere",
+    "visit": "Visit",
+    "reserve": "Reserve",
+    "menuLabel": "Menu",
+    "close": "Close",
+    "home": "Mori Yaki, home"
+  },
+  "Hero": {
+    "eyebrow": "Istanbul's first Japanese ocakbaşı · Sarıyer",
+    "tag": "Where fire meets the sea.",
+    "cta1": "Reserve a Table",
+    "cta2": "Explore the menu",
+    "scroll": "Scroll"
+  },
+  "Concept": {
+    "eyebrow": "The Concept",
+    "title": "Fire and sea, at one table.",
+    "lead": "Mori Yaki brings the Japanese ocakbaşı (robatayaki) tradition together with the spirit of Istanbul. On one side, skewers seared over binchotan coal; on the other, sushi shaped piece by piece. Two kitchens, around one fire.",
+    "fireLabel": "Robata · Grill",
+    "fireH": "Fire",
+    "fireP": "Sea bass, jumbo prawns, teriyaki tenderloin and our signature miso eggplant, sealed over open coal. The Japanese kushiyaki tradition, with the smoke of the grill.",
+    "seaLabel": "Sushi · Sashimi",
+    "seaH": "Sea",
+    "seaP": "The day's fresh catch, modern rolls and a sashimi selection. Plates that lend the classics a touch of the grill, designed to be shared.",
+    "note": "The kitchen is open, at the centre. The fire is part of the show, not the decor."
+  },
+  "Signature": {
+    "eyebrow": "Signature Dishes",
+    "title": "Signed by coal and sea."
+  },
+  "Menu": {
+    "eyebrow": "Menu",
+    "title": "A few lines from the table.",
+    "cta": "Full menu",
+    "c1": "Starters",
+    "c2": "Sushi & Rolls",
+    "c3": "Robata Skewers",
+    "c4": "Mains",
+    "c5": "Drinks",
+    "rSea": "From Sea",
+    "rChicken": "Chicken",
+    "rMeat": "Meat",
+    "rVeg": "Vegetable"
+  },
+  "Atmosphere": {
+    "eyebrow": "Atmosphere",
+    "title": "When the night sets in.",
+    "lead": "The open kitchen's coal meets live music and a DJ. As calm as a lunch break, as alive as a Friday night. Right above the Bosphorus, in Sarıyer.",
+    "s1": "Guest rating",
+    "s2": "Days open",
+    "s3": "Doors open",
+    "v1": "Open kitchen · robata coal at the centre",
+    "v2": "Live music & DJ sets",
+    "v3": "Whisky bar & signature cocktails",
+    "v4": "Sharing-style table"
+  },
+  "List": {
+    "pulse": "We're growing",
+    "titleLead": "The second stop is",
+    "titleEm": "on its way.",
+    "p": "Mori Yaki is moving to a new corner of the city. Same fire, same sea, a new address. Join the opening list for first reservations and private invitations.",
+    "namePh": "Name",
+    "emailPh": "Email",
+    "btn": "Join the list",
+    "btnDone": "You're on the list",
+    "note": "For openings and private invitations only. Leave anytime."
+  },
+  "Visit": {
+    "eyebrow": "Visit & Reservation",
+    "title": "We're waiting for you.",
+    "addr": "Address",
+    "dir": "Get directions",
+    "hours": "Hours",
+    "hoursValue": "Tuesday – Sunday · 16:00 – late",
+    "closed": "Closed on Monday",
+    "contact": "Contact",
+    "wa": "Reservations via WhatsApp too",
+    "social": "Social"
+  },
+  "Reserve": {
+    "title": "Reserve a table",
+    "p": "Takes a few seconds. We'll get back to you as soon as we receive it.",
+    "name": "Full name",
+    "namePh": "Your name",
+    "date": "Date",
+    "guests": "Guests",
+    "phone": "Phone",
+    "btn": "Send request",
+    "btnSent": "Request received",
+    "guestsUnit": "guests",
+    "guestsPlus": "6+ guests"
+  },
+  "Footer": {
+    "rights": "Mori Yaki · Japanese Ocakbaşı & Sushi · Sarıyer / İstanbul",
+    "tagline": "Where fire meets the sea.",
+    "kvkk": "Privacy"
+  },
+  "Bar": {
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "whatsappMessage": "Hello, I would like to make a reservation at Mori Yaki."
+  },
+  "Common": {
+    "backHome": "Home"
+  },
+  "Pages": {
+    "menuTitle": "The full menu is on its way.",
+    "menuNote": "Starters, robata skewers, the sushi bar and tasting sets, all here soon. For now you can see the highlights on the home page, or reach us to reserve.",
+    "menuEyebrow": "Menu",
+    "hikayeTitle": "Fire and sea, together.",
+    "hikayeNote": "Binchotan coal, the open kitchen and the chef's hand. The Mori Yaki story arrives on this page soon.",
+    "hikayeEyebrow": "Story",
+    "galeriTitle": "Frames from the room.",
+    "galeriNote": "Images of the open kitchen, the grill and the tables will gather here soon.",
+    "galeriEyebrow": "Gallery",
+    "rezervasyonTitle": "Let's hold your table.",
+    "rezervasyonNote": "The full reservation form and instant WhatsApp booking are coming soon. For now use the form on the home page, or reach us at +90 533 036 16 97.",
+    "rezervasyonEyebrow": "Reservation",
+    "iletisimTitle": "Get in touch.",
+    "iletisimNote": "FSM Mah. Ataturk Cd. No:9/4, Sarıyer / İstanbul. Phone and WhatsApp: +90 533 036 16 97. A detailed contact page is coming soon.",
+    "iletisimEyebrow": "Contact",
+    "kvkkTitle": "Privacy notice.",
+    "kvkkNote": "The personal data protection notice is being prepared and will be published on this page soon.",
+    "kvkkEyebrow": "KVKK & GDPR",
+    "sariyerTitle": "Sarıyer.",
+    "sariyerNote": "The first Mori Yaki, right above the Bosphorus in Sarıyer. When the second branch opens, this page becomes a location selector.",
+    "sariyerEyebrow": "Location · Sarıyer"
+  },
+  "Meta": {
+    "homeTitle": "Mori Yaki · Japanese Ocakbaşı & Sushi · Sarıyer Istanbul",
+    "homeDescription": "Istanbul's first Japanese ocakbaşı concept. Seafood seared over binchotan coal and sushi shaped by master hands. Sarıyer."
+  }
+}

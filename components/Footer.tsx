@@ -1,14 +1,16 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import Wordmark from "./Wordmark";
-import { site } from "@/lib/site";
-
-const footLinks = [
-  { href: "/#concept", label: "Konsept" },
-  { href: "/#menu", label: "Menü" },
-  { href: "/#ziyaret", label: "Ziyaret" },
-];
+import { nav, site } from "@/lib/site";
 
 export default function Footer() {
+  const t = useTranslations("Nav");
+  const f = useTranslations("Footer");
+  const year = new Date().getFullYear();
+  const footLinks = nav.filter((l) =>
+    ["concept", "menu", "visit"].includes(l.key)
+  );
+
   return (
     <footer className="border-t border-line pb-10 pt-[clamp(56px,8vh,90px)]">
       <div className="wrap">
@@ -18,12 +20,12 @@ export default function Footer() {
             <span className="font-jp text-2xl text-ember-bright">森焼</span>
           </div>
           <nav
-            aria-label="Alt menü"
+            aria-label="Footer"
             className="flex flex-wrap gap-7 text-[0.76rem] uppercase tracking-[0.14em] text-ash"
           >
             {footLinks.map((l) => (
               <Link key={l.href} href={l.href} className="hover:text-washi">
-                {l.label}
+                {t(l.key)}
               </Link>
             ))}
             <a
@@ -39,13 +41,12 @@ export default function Footer() {
 
         <div className="mt-[clamp(40px,6vh,64px)] flex flex-wrap justify-between gap-4 border-t border-line pt-7 text-[0.74rem] tracking-[0.04em] text-ash/55">
           <span>
-            © {new Date().getFullYear()} Mori Yaki · Japon Ocakbaşı &amp; Suşi ·
-            Sarıyer / İstanbul
+            © {year} {f("rights")}
           </span>
           <span className="flex flex-wrap gap-x-5 gap-y-1">
-            <span>Ateşin ve denizin buluştuğu yer.</span>
+            <span>{f("tagline")}</span>
             <Link href="/kvkk" className="hover:text-washi">
-              KVKK
+              {f("kvkk")}
             </Link>
           </span>
         </div>

@@ -8,6 +8,7 @@ import {
   useTransform,
   type Variants,
 } from "motion/react";
+import { useTranslations } from "next-intl";
 import MagneticButton from "./motion/MagneticButton";
 
 const DELAY = 1.5; // start after the intro loader lifts
@@ -22,6 +23,7 @@ const item: Variants = {
 };
 
 export default function HeroVideo() {
+  const t = useTranslations("Hero");
   const reduced = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -70,7 +72,7 @@ export default function HeroVideo() {
           className="mb-8 inline-flex items-center gap-4 text-[0.7rem] uppercase tracking-[0.32em] text-washi/80"
         >
           <span className="h-px w-10 bg-gradient-to-r from-transparent to-ember-bright" />
-          İstanbul&apos;un ilk Japon ocakbaşı · Sarıyer Armutlu
+          {t("eyebrow")}
           <span className="h-px w-10 bg-gradient-to-l from-transparent to-ember-bright" />
         </motion.div>
 
@@ -82,16 +84,16 @@ export default function HeroVideo() {
           variants={item}
           className="mt-7 font-display text-xl italic text-washi md:text-3xl"
         >
-          Ateşin ve denizin buluştuğu yer.
+          {t("tag")}
         </motion.p>
 
         <motion.div
           variants={item}
           className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
-          <MagneticButton href="/rezervasyon">Masa Ayırt 火</MagneticButton>
+          <MagneticButton href="/#rezervasyon">{t("cta1")} 火</MagneticButton>
           <a href="#menu" className="ghost-link">
-            Menüyü keşfet <span aria-hidden="true">→</span>
+            {t("cta2")} <span aria-hidden="true">→</span>
           </a>
         </motion.div>
       </motion.div>
@@ -103,7 +105,7 @@ export default function HeroVideo() {
         className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[0.62rem] uppercase tracking-[0.3em] text-washi/60"
         aria-hidden="true"
       >
-        Kaydır
+        {t("scroll")}
         <span
           className="h-9 w-px"
           style={{
