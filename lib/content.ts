@@ -1,9 +1,10 @@
 import type { StaticImageData } from "next/image";
 import roll from "@/public/assets/dishes/dish-spicy-roll.jpeg";
 import skewers from "@/public/assets/dishes/dish-robata-skewer-platter.jpeg";
-import nigiri from "@/public/assets/dishes/dish-seared-tuna-nigiri.jpeg";
 import spread from "@/public/assets/dishes/dish-robata-table-spread.jpeg";
 import gyoza from "@/public/assets/dishes/dish-gyoza-chili-yogurt.jpeg";
+import dragonRoll from "@/public/assets/dishes/dish-dragon-roll.jpg";
+import spicyGlazed from "@/public/assets/dishes/dish-spicy-glazed.jpg";
 
 import type { Locale } from "@/i18n/routing";
 
@@ -19,15 +20,14 @@ export type SignatureItem = {
 };
 
 // Names/kanji from the prototype (source of truth); photos are the real shoot.
-// dish-robata-skewer-platter repeats once (only 5 distinct food shots exist;
-// tracked in reference/mori-content.md). This data seeds Sanity in Phase 4.
+// Six distinct dishes. This data seeds Sanity in Phase 4.
 export const signatureItems: SignatureItem[] = [
-  { kanji: "火", name: "Mori Roll", desc: { tr: "İmza roll, ocak dokunuşu", en: "Signature roll, grill touch" }, img: roll, alt: { tr: "Mori Roll, acılı soslu maki", en: "Mori Roll, spicy-sauce maki" } },
+  { kanji: "火", name: "Mori Roll", desc: { tr: "İmza roll, ocak dokunuşu", en: "Signature roll, grill touch" }, img: dragonRoll, alt: { tr: "Mori Roll, imza maki", en: "Mori Roll, signature maki" } },
   { kanji: "炭", name: "Miso Patlıcan Kebabı", desc: { tr: "Közde, miso glaze", en: "Over coal, miso glaze" }, img: skewers, alt: { tr: "Robata şiş tabağı", en: "Robata skewer platter" } },
-  { kanji: "海", name: "Ebi Snow", desc: { tr: "Karides, kar gibi", en: "Prawn, like snow" }, img: nigiri, alt: { tr: "Mühürlenmiş susamlı nigiri", en: "Seared sesame-crust nigiri" } },
+  { kanji: "海", name: "Ebi Snow", desc: { tr: "Karides, kar gibi", en: "Prawn, like snow" }, img: roll, alt: { tr: "Ebi Snow, acılı soslu maki", en: "Ebi Snow, spicy-sauce maki" } },
   { kanji: "鴨", name: "Yarım Ördek", desc: { tr: "Ocak ateşinde", en: "Over open fire" }, img: spread, alt: { tr: "Ocakbaşı sofrası, et şişleri", en: "Robata table, meat skewers" } },
   { kanji: "蟹", name: "Crab Balls", desc: { tr: "Yengeç, çıtır", en: "Crab, crisp" }, img: gyoza, alt: { tr: "Gyoza, acı yağlı yoğurt ile", en: "Gyoza with chili-oil yogurt" } },
-  { kanji: "辛", name: "Acılı Bonfile", desc: { tr: "Wok, acı", en: "Wok, spicy" }, img: skewers, alt: { tr: "Acılı bonfile şişleri", en: "Spicy tenderloin skewers" } },
+  { kanji: "辛", name: "Acılı Bonfile", desc: { tr: "Susamlı, acı", en: "Sesame, spicy" }, img: spicyGlazed, alt: { tr: "Acılı sırlı bonfile", en: "Spicy glazed tenderloin" } },
 ];
 
 export type Dish = { name: string; desc: Bi; sig?: boolean };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
   motion,
   useReducedMotion,
@@ -26,6 +26,14 @@ export default function HeroVideo() {
   const t = useTranslations("Hero");
   const reduced = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Some browsers won't honor the autoplay attribute for muted video; nudge it.
+  useEffect(() => {
+    if (reduced) return;
+    const v = videoRef.current;
+    if (v) v.play().catch(() => {});
+  }, [reduced]);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -45,18 +53,38 @@ export default function HeroVideo() {
           className="absolute -inset-[8%]"
           style={reduced ? undefined : { y: layerY }}
         >
+          {/* Ember gradient base, shown until the video paints (and as the
+              reduced-motion still alongside the poster). */}
           <div className="hero-fallback" />
-          {/* Real hero video drops in here when the client provides it:
-              <video autoPlay muted loop playsInline poster="/assets/poster.jpg">
-                <source src="/assets/mori-hero.webm" type="video/webm" />
-                <source src="/assets/mori-hero.mp4" type="video/mp4" />
-              </video> */}
+          {reduced ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src="/assets/video/hero-poster.jpg"
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover opacity-70"
+              style={{ objectPosition: "center 48%" }}
+            />
+          ) : (
+            <video
+              ref={videoRef}
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster="/assets/video/hero-poster.jpg"
+              className="absolute inset-0 h-full w-full object-cover opacity-[0.72]"
+              style={{ objectPosition: "center 48%" }}
+            >
+              <source src="/assets/video/mori-hero.webm" type="video/webm" />
+              <source src="/assets/video/mori-hero.mp4" type="video/mp4" />
+            </video>
+          )}
         </motion.div>
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(110% 80% at 50% 40%,transparent 30%,rgba(13,10,9,.55) 80%)",
+              "radial-gradient(120% 90% at 50% 45%,transparent 35%,rgba(13,10,9,.42) 78%)",
           }}
         />
       </div>
