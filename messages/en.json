@@ -1,4 +1,7 @@
 {
+  "Intro": {
+    "skip": "Skip"
+  },
   "Nav": {
     "concept": "Concept",
     "story": "Story",

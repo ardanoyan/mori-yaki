@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import "../globals.css";
 import { routing, type Locale } from "@/i18n/routing";
 import SmoothScroll from "@/components/motion/SmoothScroll";
-import Loader from "@/components/motion/Loader";
+import DragonIntro from "@/components/motion/DragonIntro";
 import Ambient from "@/components/motion/Ambient";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -79,7 +79,7 @@ export default async function LocaleLayout({
     >
       <body>
         <NextIntlClientProvider>
-          <Loader />
+          <DragonIntro />
           <Ambient />
           <SmoothScroll>
             <Header />

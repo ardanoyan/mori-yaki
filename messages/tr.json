@@ -1,4 +1,7 @@
 {
+  "Intro": {
+    "skip": "Geç"
+  },
   "Nav": {
     "concept": "Konsept",
     "story": "Hikaye",
