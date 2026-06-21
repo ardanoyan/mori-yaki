@@ -1,27 +1,40 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+  type Variants,
+} from "motion/react";
 import { useTranslations } from "next-intl";
 import MagneticButton from "./motion/MagneticButton";
 
 const DELAY = 1.4; // start after the intro loader lifts
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-const container: Variants = {
+
+const content: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.14, delayChildren: DELAY } },
+  show: { transition: { staggerChildren: 0.14, delayChildren: DELAY + 0.3 } },
 };
 const item: Variants = {
   hidden: { opacity: 0, y: 30 },
   show: { opacity: 1, y: 0, transition: { duration: 1, ease: EASE } },
 };
+const mosaic: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1, delayChildren: DELAY } },
+};
+const tileVar: Variants = {
+  hidden: { clipPath: "inset(100% 0 0 0)" },
+  show: {
+    clipPath: "inset(0% 0 0 0)",
+    transition: { duration: 1.1, ease: EASE },
+  },
+};
 
-/**
- * Asymmetric mosaic of muted looping clips behind the wordmark, with sumi
- * showing through the gaps (editorial lines). Warm tiles = fire/grill,
- * cool = pour, neutral = space/dessert. Mobile shows a single cover clip.
- * `depth` drives scroll parallax (added in a later pass).
- */
 type Tile = {
   key: string;
   /** CSS grid-area: rowStart / colStart / rowEnd / colEnd in a 6x6 grid. */
@@ -45,41 +58,56 @@ const TONE_FALLBACK: Record<Tile["tone"], string> = {
   neutral: "linear-gradient(160deg, #1a1310, #0f0b09)",
 };
 
-function HeroClip({ tile, reduced }: { tile: Tile; reduced: boolean | null }) {
+function HeroClip({
+  tile,
+  reduced,
+  y,
+}: {
+  tile: Tile;
+  reduced: boolean | null;
+  y: MotionValue<number>;
+}) {
   const base = `/assets/video/tiles/${tile.key}`;
   return (
-    <div
-      className="relative h-full w-full overflow-hidden rounded-[3px]"
-      style={{ background: TONE_FALLBACK[tile.tone] }}
+    <motion.div
+      variants={reduced ? undefined : tileVar}
+      style={{ gridArea: tile.area, ...(reduced ? {} : { y }) }}
+      className="overflow-hidden rounded-[3px]"
     >
-      {reduced ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={`${base}.jpg`}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      ) : (
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster={`${base}.jpg`}
-          className="absolute inset-0 h-full w-full object-cover"
-        >
-          <source src={`${base}.webm`} type="video/webm" />
-          <source src={`${base}.mp4`} type="video/mp4" />
-        </video>
-      )}
-    </div>
+      <div
+        className="relative h-full w-full"
+        style={{ background: TONE_FALLBACK[tile.tone] }}
+      >
+        {reduced ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={`${base}.jpg`}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={`${base}.jpg`}
+            className="absolute inset-0 h-full w-full object-cover"
+          >
+            <source src={`${base}.webm`} type="video/webm" />
+            <source src={`${base}.mp4`} type="video/mp4" />
+          </video>
+        )}
+      </div>
+    </motion.div>
   );
 }
 
 export default function HeroVideo() {
   const t = useTranslations("Hero");
   const reduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const mobileVideoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -87,26 +115,47 @@ export default function HeroVideo() {
     mobileVideoRef.current?.play().catch(() => {});
   }, [reduced]);
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Depth parallax: one transform per tile (fixed count, hook-safe order).
+  const yFire = useTransform(scrollYProgress, [0, 1], [0, TILES[0].depth * 220]);
+  const yGrill = useTransform(scrollYProgress, [0, 1], [0, TILES[1].depth * 220]);
+  const yPour = useTransform(scrollYProgress, [0, 1], [0, TILES[2].depth * 220]);
+  const yLamp = useTransform(scrollYProgress, [0, 1], [0, TILES[3].depth * 220]);
+  const yDessert = useTransform(scrollYProgress, [0, 1], [0, TILES[4].depth * 220]);
+  const yDining = useTransform(scrollYProgress, [0, 1], [0, TILES[5].depth * 220]);
+  const tileY = [yFire, yGrill, yPour, yLamp, yDessert, yDining];
+
+  // Wordmark drifts up, scales down, fades as the hero leaves.
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const contentScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+
   return (
     <section
+      ref={sectionRef}
       id="hero"
       className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pb-20 pt-24 text-center"
     >
       {/* Mosaic (desktop) */}
-      <div
+      <motion.div
         aria-hidden="true"
         className="absolute inset-0 -z-10 hidden gap-2 p-2 md:grid"
         style={{
           gridTemplateColumns: "repeat(6, 1fr)",
           gridTemplateRows: "repeat(6, 1fr)",
         }}
+        variants={reduced ? undefined : mosaic}
+        initial={reduced ? false : "hidden"}
+        animate="show"
       >
-        {TILES.map((tile) => (
-          <div key={tile.key} style={{ gridArea: tile.area }}>
-            <HeroClip tile={tile} reduced={reduced} />
-          </div>
+        {TILES.map((tile, i) => (
+          <HeroClip key={tile.key} tile={tile} reduced={reduced} y={tileY[i]} />
         ))}
-      </div>
+      </motion.div>
 
       {/* Single cover clip (mobile) */}
       <div className="absolute inset-0 -z-10 md:hidden" aria-hidden="true">
@@ -149,7 +198,12 @@ export default function HeroVideo() {
       />
 
       <motion.div
-        variants={container}
+        style={
+          reduced
+            ? undefined
+            : { y: contentY, scale: contentScale, opacity: contentOpacity }
+        }
+        variants={content}
         initial={reduced ? false : "hidden"}
         animate="show"
       >
@@ -185,9 +239,9 @@ export default function HeroVideo() {
       </motion.div>
 
       <motion.div
-        variants={item}
-        initial={reduced ? false : "hidden"}
-        animate="show"
+        initial={reduced ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: DELAY + 1, duration: 0.8 }}
         className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[0.62rem] uppercase tracking-[0.3em] text-washi/60"
         aria-hidden="true"
       >
