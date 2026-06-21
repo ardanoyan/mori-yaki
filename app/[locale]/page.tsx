@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/routing";
 import HeroVideo from "@/components/HeroVideo";
 import Marquee from "@/components/Marquee";
 import ConceptDuo from "@/components/ConceptDuo";
+import MaskedVideo from "@/components/MaskedVideo";
 import SignatureGrid from "@/components/SignatureGrid";
 import MenuPreview from "@/components/MenuPreview";
 import Atmosphere from "@/components/Atmosphere";
@@ -23,6 +24,7 @@ export default async function Home({
       <HeroVideo />
       <Marquee />
       <ConceptDuo />
+      <MaskedVideo />
       <SignatureGrid locale={locale} />
       <MenuPreview locale={locale} />
       <Atmosphere />

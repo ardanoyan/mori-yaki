@@ -59,21 +59,23 @@ export default function MaskedVideo() {
         aria-hidden="true"
         className="absolute inset-0 h-full w-full"
         viewBox="0 0 1000 300"
-        preserveAspectRatio="xMidYMid slice"
+        preserveAspectRatio="xMidYMid meet"
       >
         <defs>
           <mask id="mori-mask">
-            <rect width="1000" height="300" fill="white" />
+            {/* Oversized so the sumi cover always fills the section even when
+                `meet` letterboxes the viewBox; the text punches the letters. */}
+            <rect x="-1000" y="-1000" width="3000" height="2300" fill="white" />
             <text
               x="500"
-              y="150"
+              y="152"
               textAnchor="middle"
               dominantBaseline="central"
               fontFamily="var(--font-display)"
               fontWeight="600"
               fontStyle="italic"
               fontSize="150"
-              textLength="880"
+              textLength="760"
               lengthAdjust="spacingAndGlyphs"
               fill="black"
             >
@@ -82,8 +84,10 @@ export default function MaskedVideo() {
           </mask>
         </defs>
         <rect
-          width="1000"
-          height="300"
+          x="-1000"
+          y="-1000"
+          width="3000"
+          height="2300"
           fill="#0d0a09"
           mask="url(#mori-mask)"
         />

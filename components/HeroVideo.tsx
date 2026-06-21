@@ -3,8 +3,10 @@
 import { useEffect, useRef } from "react";
 import {
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
   type MotionValue,
   type Variants,
@@ -134,10 +136,25 @@ export default function HeroVideo() {
   const contentScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
+  // Mouse parallax: shift the whole mosaic a few px toward the cursor.
+  // Fine-pointer desktop only; inert under reduced motion.
+  const mxRaw = useMotionValue(0);
+  const myRaw = useMotionValue(0);
+  const mx = useSpring(mxRaw, { stiffness: 55, damping: 18 });
+  const my = useSpring(myRaw, { stiffness: 55, damping: 18 });
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (reduced || !window.matchMedia("(pointer:fine)").matches) return;
+    const r = sectionRef.current?.getBoundingClientRect();
+    if (!r) return;
+    mxRaw.set(((e.clientX - r.left) / r.width - 0.5) * -16);
+    myRaw.set(((e.clientY - r.top) / r.height - 0.5) * -16);
+  };
+
   return (
     <section
       ref={sectionRef}
       id="hero"
+      onPointerMove={onPointerMove}
       className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pb-20 pt-24 text-center"
     >
       {/* Mosaic (desktop) */}
@@ -147,6 +164,7 @@ export default function HeroVideo() {
         style={{
           gridTemplateColumns: "repeat(6, 1fr)",
           gridTemplateRows: "repeat(6, 1fr)",
+          ...(reduced ? {} : { x: mx, y: my, scale: 1.04 }),
         }}
         variants={reduced ? undefined : mosaic}
         initial={reduced ? false : "hidden"}
