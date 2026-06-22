@@ -2,6 +2,10 @@
   "Intro": {
     "skip": "Geç"
   },
+  "Woven": {
+    "label": "壱 · konsept",
+    "title": "ateş ve deniz"
+  },
   "FireSea": {
     "fireKicker": "Ateş · Ocakbaşı",
     "fireTitle": "Ateşle başlar.",

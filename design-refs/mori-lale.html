@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mori Yaki · Lale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Jost:wght@300;400&family=Manrope:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#e7dcc3;--paper-2:#ded0b1;--paper-hi:#efe6cf;--ink:#46201b;--ink-soft:#8a5247;
+    --tulip:#b5402f;--tulip-deep:#9c3526;--stem:#b08a4a;--leaf:#6f7536;--leaf-deep:#5f6730;--ease:cubic-bezier(.16,1,.3,1)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"Manrope",sans-serif;-webkit-font-smoothing:antialiased;
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+    background:radial-gradient(120% 80% at 50% 8%,var(--paper-hi),var(--paper) 55%,var(--paper-2))}
+  .grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
+  .eyebrow{position:relative;z-index:2;font-family:"Jost",sans-serif;font-size:.7rem;letter-spacing:.36em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.4rem;display:flex;gap:1rem;align-items:center}
+  .eyebrow .tick{width:38px;height:1px;background:linear-gradient(90deg,transparent,var(--tulip))}
+  .stage{position:relative;z-index:2;width:clamp(220px,38vw,330px)}
+  .stage svg{width:100%;height:auto;display:block;overflow:visible}
+
+  /* sway after it is painted */
+  .plant{transform-box:fill-box;transform-origin:120px 360px;animation:none}
+  .bloom.go .plant{animation:sway 7s ease-in-out 2.1s infinite}
+  @keyframes sway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+
+  /* paint-on: reveal bottom-up via clip, flower scales last */
+  .grow{clip-path:inset(100% 0 0 0)}
+  .bloom.go .grow{animation:rise 1.7s var(--ease) forwards}
+  @keyframes rise{to{clip-path:inset(0 0 0 0)}}
+  .flower{transform-box:fill-box;transform-origin:120px 150px;opacity:0;transform:scale(.5)}
+  .bloom.go .flower{animation:open .8s var(--ease) 1.05s forwards}
+  @keyframes open{0%{opacity:0;transform:scale(.45)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+  .leafL{transform-box:fill-box;transform-origin:120px 268px;opacity:0;transform:scale(.4) rotate(-8deg)}
+  .leafR{transform-box:fill-box;transform-origin:122px 250px;opacity:0;transform:scale(.4) rotate(8deg)}
+  .bloom.go .leafL{animation:unfurl .7s var(--ease) .55s forwards}
+  .bloom.go .leafR{animation:unfurl .7s var(--ease) .7s forwards}
+  @keyframes unfurl{to{opacity:1;transform:scale(1) rotate(0)}}
+
+  .cap{position:relative;z-index:2;text-align:center;margin-top:1.6rem;max-width:30ch}
+  .cap p{font-family:"Fraunces",serif;font-style:italic;font-weight:300;color:var(--ink-soft);font-size:1.05rem}
+  .replay{position:relative;z-index:2;margin-top:1.6rem;background:none;border:1px solid var(--line,rgba(70,32,27,.25));color:var(--ink-soft);font:inherit;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:.6rem 1.2rem;border-radius:1px;cursor:pointer;transition:color .3s,border-color .3s}
+  .replay:hover{color:var(--ink);border-color:var(--tulip)}
+  :focus-visible{outline:2px solid var(--tulip);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){
+    .grow{clip-path:none;animation:none}.flower,.leafL,.leafR{opacity:1;transform:none;animation:none}.bloom.go .plant{animation:none}
+  }
+</style></head>
+<body>
+  <div class="grain"></div>
+  <div class="eyebrow"><span class="tick"></span> bir dal</div>
+  <div class="stage">
+    <div class="bloom go" id="bloom">
+      <svg viewBox="0 0 240 380" role="img" aria-label="Lale, kendini boyar">
+        <g class="plant">
+          <!-- stem + leaves rise bottom-up -->
+          <g class="grow">
+            <!-- stem -->
+            <path d="M116,360 C116,300 122,224 120,154 L126,154 C128,224 122,300 122,360 Z" fill="var(--stem)"/>
+            <!-- left leaf with a bent tip -->
+            <path class="leafL" d="M120,266 C98,264 84,256 70,238 C72,252 80,262 66,272 C84,282 110,282 120,272 Z" fill="var(--leaf)"/>
+            <!-- right leaf, long blade -->
+            <path class="leafR" d="M122,252 C150,250 176,264 182,308 C160,300 132,286 122,260 Z" fill="var(--leaf-deep)"/>
+          </g>
+          <!-- flower head blooms last -->
+          <g class="flower">
+            <path d="M120,152 C103,152 96,132 97,113 L101,86 L109,106 L114,80 L120,102 L126,80 L131,106 L139,86 L143,113 C144,132 137,152 120,152 Z" fill="var(--tulip)"/>
+            <path d="M120,152 C103,152 96,132 97,113 L101,86 L109,106 L114,80 L120,102 L120,152 Z" fill="var(--tulip-deep)" opacity=".55"/>
+            <path d="M120,148 C119,124 120,104 120,90" stroke="#e6cba0" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="cap"><p>her dal, ocagin sessiz tarafi</p></div>
+  <button class="replay" id="replay">tekrar ciz</button>
+<script>
+  var bloom=document.getElementById('bloom');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run(){ bloom.classList.remove('go'); void bloom.offsetWidth; bloom.classList.add('go'); }
+  if(!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){run();} })},{threshold:.4});
+    io.observe(bloom);
+  }
+  document.getElementById('replay').addEventListener('click', function(){ if(!reduce) run(); });
+</script>
+</body></html>

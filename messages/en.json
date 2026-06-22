@@ -2,6 +2,10 @@
   "Intro": {
     "skip": "Skip"
   },
+  "Woven": {
+    "label": "壱 · concept",
+    "title": "fire and sea"
+  },
   "FireSea": {
     "fireKicker": "Fire · Ocakbaşı",
     "fireTitle": "It starts with fire.",
