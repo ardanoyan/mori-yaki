@@ -878,6 +878,24 @@
     transform: translateX(-50%);
   }
 }
+
+/* Menu belt: dishes drift over the coals, pause on hover. */
+.belt-track {
+  width: max-content;
+  animation: scrollx 46s linear infinite;
+  will-change: transform;
+}
+.belt-track:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .belt-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
 @keyframes ping {
   0% {
     box-shadow: 0 0 0 0 rgba(118, 181, 174, 0.5);

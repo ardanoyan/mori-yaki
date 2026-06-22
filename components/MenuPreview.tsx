@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import Reveal from "./motion/Reveal";
 import MaskText from "./motion/MaskText";
 import { Link } from "@/i18n/navigation";
+import MenuBelt from "./MenuBelt";
 import { menuColumns, robataRows, pick, type Dish } from "@/lib/content";
 import type { Locale } from "@/i18n/routing";
 
@@ -39,6 +40,8 @@ export default function MenuPreview({ locale }: { locale: Locale }) {
             </Link>
           </Reveal>
         </div>
+
+        <MenuBelt />
 
         <div className="menu-grid">
           <Reveal className="menu-col" as="div">
