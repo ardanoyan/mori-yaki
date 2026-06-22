@@ -2,6 +2,14 @@
   "Intro": {
     "skip": "Skip"
   },
+  "FireSea": {
+    "fireKicker": "Fire · Ocakbaşı",
+    "fireTitle": "It starts with fire.",
+    "fireSub": "Sealed over binchotan coal, smoky and deep.",
+    "seaKicker": "Sea · Sushi",
+    "seaTitle": "It settles in the sea.",
+    "seaSub": "Cool, raw, clean. The opposite pole of the grill."
+  },
   "Nav": {
     "concept": "Concept",
     "story": "Story",

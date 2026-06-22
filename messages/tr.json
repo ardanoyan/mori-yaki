@@ -2,6 +2,14 @@
   "Intro": {
     "skip": "Geç"
   },
+  "FireSea": {
+    "fireKicker": "Ateş · Ocakbaşı",
+    "fireTitle": "Ateşle başlar.",
+    "fireSub": "Binchotan közünde mühürlenir, dumanlı ve derin.",
+    "seaKicker": "Deniz · Suşi",
+    "seaTitle": "Denizde diner.",
+    "seaSub": "Serin, ham, temiz. Ocağın karşı kutbu."
+  },
   "Nav": {
     "concept": "Konsept",
     "story": "Hikaye",

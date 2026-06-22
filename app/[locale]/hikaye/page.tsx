@@ -7,6 +7,7 @@ import Drift from "@/components/motion/Drift";
 import MagneticButton from "@/components/motion/MagneticButton";
 import DragonFire from "@/components/motion/DragonFire";
 import DragonDraw from "@/components/motion/DragonDraw";
+import FireSea from "@/components/FireSea";
 import skewers from "@/public/assets/dishes/dish-robata-skewer-platter.jpeg";
 import nigiri from "@/public/assets/dishes/dish-seared-tuna-nigiri.jpeg";
 import counterForest from "@/public/assets/gallery/interior-counter-forest-window.jpeg";
@@ -117,6 +118,9 @@ export default async function HikayePage({ params }: Props) {
           </div>
         </section>
       ))}
+
+      {/* Ateş ve deniz: pinned scroll transform from fire to sea. */}
+      <FireSea />
 
       {/* Closing moment + reservation, dragon rising behind it. */}
       <section
