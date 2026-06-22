@@ -5,7 +5,8 @@ import Reveal from "@/components/motion/Reveal";
 import MaskText from "@/components/motion/MaskText";
 import Drift from "@/components/motion/Drift";
 import MagneticButton from "@/components/motion/MagneticButton";
-import DragonBackdrop from "@/components/motion/DragonBackdrop";
+import DragonFire from "@/components/motion/DragonFire";
+import DragonDraw from "@/components/motion/DragonDraw";
 import skewers from "@/public/assets/dishes/dish-robata-skewer-platter.jpeg";
 import nigiri from "@/public/assets/dishes/dish-seared-tuna-nigiri.jpeg";
 import counterForest from "@/public/assets/gallery/interior-counter-forest-window.jpeg";
@@ -47,11 +48,10 @@ export default async function HikayePage({ params }: Props) {
         className="relative overflow-hidden"
         style={{ paddingTop: "clamp(150px,20vh,240px)", paddingBottom: "clamp(56px,10vh,120px)" }}
       >
-        <DragonBackdrop
-          className="-right-[14%] top-[8%] w-[min(640px,72vw)] md:-right-[3%] md:top-[2%]"
-          opacity={0.14}
-          drift={90}
-        />
+        {/* One strong moment: the dragon, made of fire. */}
+        <div className="pointer-events-none absolute -right-[12%] top-[6%] w-[min(440px,56vw)] opacity-90 md:-right-[2%]">
+          <DragonFire />
+        </div>
         <div className="wrap relative">
           <Reveal className="eyebrow">
             <span className="num">物</span>
@@ -123,23 +123,24 @@ export default async function HikayePage({ params }: Props) {
         className="relative overflow-hidden"
         style={{ paddingTop: "clamp(40px,6vh,80px)", paddingBottom: "clamp(96px,16vh,180px)" }}
       >
-        <DragonBackdrop
-          className="left-1/2 top-1/2 w-[min(420px,60vw)] -translate-x-1/2 -translate-y-1/2"
-          opacity={0.08}
-          drift={50}
-        />
         <div className="wrap relative border-t border-line pt-[clamp(40px,7vh,80px)]">
-          <MaskText>
-            <p
-              className="font-display italic text-washi"
-              style={{ fontSize: "clamp(1.8rem,5vw,3.4rem)", fontWeight: 300 }}
-            >
-              {t("closing")}
-            </p>
-          </MaskText>
-          <Reveal className="mt-9" as="div">
-            <MagneticButton href="/#rezervasyon">{t("cta")} 火</MagneticButton>
-          </Reveal>
+          <div className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
+            <div>
+              <MaskText>
+                <p
+                  className="font-display italic text-washi"
+                  style={{ fontSize: "clamp(1.8rem,5vw,3.4rem)", fontWeight: 300 }}
+                >
+                  {t("closing")}
+                </p>
+              </MaskText>
+              <Reveal className="mt-9" as="div">
+                <MagneticButton href="/#rezervasyon">{t("cta")} 火</MagneticButton>
+              </Reveal>
+            </div>
+            {/* The dragon drawn in a single line. */}
+            <DragonDraw className="mx-auto w-[min(220px,60vw)]" />
+          </div>
         </div>
       </section>
     </>
