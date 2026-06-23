@@ -43,12 +43,7 @@ export default function Footer() {
           <span>
             © {year} {f("rights")}
           </span>
-          <span className="flex flex-wrap gap-x-5 gap-y-1">
-            <span>{f("tagline")}</span>
-            <Link href="/kvkk" className="hover:text-washi">
-              {f("kvkk")}
-            </Link>
-          </span>
+          <span>{f("tagline")}</span>
         </div>
       </div>
     </footer>

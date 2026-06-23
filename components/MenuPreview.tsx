@@ -2,22 +2,16 @@ import { useTranslations } from "next-intl";
 import Reveal from "./motion/Reveal";
 import MaskText from "./motion/MaskText";
 import { Link } from "@/i18n/navigation";
-import MenuBelt from "./MenuBelt";
-import { menuColumns, robataRows, pick, type Dish } from "@/lib/content";
+import { fullMenu, pick } from "@/lib/content";
 import type { Locale } from "@/i18n/routing";
 
-function DishRow({ dish, locale }: { dish: Dish; locale: Locale }) {
-  return (
-    <div className={`dish${dish.sig ? " sig" : ""}`}>
-      <span className="nm">{dish.name}</span>
-      <span className="ds">{pick(dish.desc, locale)}</span>
-    </div>
-  );
-}
-
+/**
+ * Home teaser of the menu. Renders from the single `fullMenu` source without
+ * prices; the full priced menu lives on /menu (linked here). Flat categories
+ * become two-up columns; robata (grouped) spans the row.
+ */
 export default function MenuPreview({ locale }: { locale: Locale }) {
   const t = useTranslations("Menu");
-  const col = menuColumns;
 
   return (
     <section className="band" id="menu">
@@ -41,58 +35,40 @@ export default function MenuPreview({ locale }: { locale: Locale }) {
           </Reveal>
         </div>
 
-        <MenuBelt />
-
         <div className="menu-grid">
-          <Reveal className="menu-col" as="div">
-            <h4>
-              <span>{t("c1")}</span> <span className="jp">{col[0].jp}</span>
-            </h4>
-            {col[0].dishes.map((d) => (
-              <DishRow key={d.name} dish={d} locale={locale} />
-            ))}
-          </Reveal>
-
-          <Reveal className="menu-col" as="div">
-            <h4>
-              <span>{t("c2")}</span> <span className="jp">{col[1].jp}</span>
-            </h4>
-            {col[1].dishes.map((d) => (
-              <DishRow key={d.name} dish={d} locale={locale} />
-            ))}
-          </Reveal>
-
-          <Reveal className="menu-col" as="div">
-            <h4 style={{ gridColumn: "1/-1" }}>
-              <span>{t("c3")}</span> <span className="jp">炭火串</span>
-            </h4>
-            <div className="robata-rows">
-              {robataRows.map((r) => (
-                <div className="rrow" key={r.catKey}>
-                  <span className="cat">{t(r.catKey)}</span>
-                  <span className="items">{r.items}</span>
+          {fullMenu.map((cat) =>
+            cat.groups ? (
+              <Reveal key={cat.id} className="menu-col" as="div">
+                <h4>
+                  <span>{pick(cat.title, locale)}</span>
+                  <span className="jp">{cat.jp}</span>
+                </h4>
+                <div className="robata-rows">
+                  {cat.groups.map((g) => (
+                    <div className="rrow" key={g.title.en}>
+                      <span className="cat">{pick(g.title, locale)}</span>
+                      <span className="items">
+                        {g.items.map((i) => i.name).join(" · ")}
+                      </span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal className="menu-col" as="div">
-            <h4>
-              <span>{t("c4")}</span> <span className="jp">{col[2].jp}</span>
-            </h4>
-            {col[2].dishes.map((d) => (
-              <DishRow key={d.name} dish={d} locale={locale} />
-            ))}
-          </Reveal>
-
-          <Reveal className="menu-col" as="div">
-            <h4>
-              <span>{t("c5")}</span> <span className="jp">{col[3].jp}</span>
-            </h4>
-            {col[3].dishes.map((d) => (
-              <DishRow key={d.name} dish={d} locale={locale} />
-            ))}
-          </Reveal>
+              </Reveal>
+            ) : (
+              <Reveal key={cat.id} className="menu-col" as="div">
+                <h4>
+                  <span>{pick(cat.title, locale)}</span>
+                  <span className="jp">{cat.jp}</span>
+                </h4>
+                {cat.items!.map((d) => (
+                  <div className={`dish${d.sig ? " sig" : ""}`} key={d.name}>
+                    <span className="nm">{d.name}</span>
+                    {d.desc && <span className="ds">{pick(d.desc, locale)}</span>}
+                  </div>
+                ))}
+              </Reveal>
+            )
+          )}
         </div>
       </div>
     </section>

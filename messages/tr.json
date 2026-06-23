@@ -2,10 +2,6 @@
   "Intro": {
     "skip": "Geç"
   },
-  "Woven": {
-    "label": "壱 · konsept",
-    "title": "ateş ve deniz"
-  },
   "FireSea": {
     "fireKicker": "Ateş · Ocakbaşı",
     "fireTitle": "Ateşle başlar.",
@@ -54,21 +50,14 @@
     "eyebrow": "Menü",
     "title": "Sofradan birkaç başlık.",
     "cta": "Tam menü",
-    "c1": "Mezeler",
-    "c2": "Suşi & Roller",
-    "c3": "Robata Şişler",
-    "c4": "Ana Yemekler",
-    "c5": "İçkiler",
-    "rSea": "Denizden",
-    "rChicken": "Tavuk",
-    "rMeat": "Et",
-    "rVeg": "Sebze"
+    "pageTitle": "Ateş ve deniz, tek menüde.",
+    "pageLead": "Binchotan közünde mühürlenen şişler, usta elinde tek tek şekillenen suşi. Tümü tek sayfada.",
+    "priceNote": "Tüm fiyatlar Türk lirası (₺)."
   },
   "Atmosphere": {
     "eyebrow": "Atmosfer",
     "title": "Gece düşmeye başladığında.",
     "lead": "Açık mutfağın közü, canlı müzik ve DJ ile buluşuyor. Bir öğle molası kadar sakin, bir cuma gecesi kadar canlı. Boğaz'ın hemen üstünde, Sarıyer'de.",
-    "s1": "Misafir puanı",
     "s2": "Gün açık",
     "s3": "Kapılar açılır",
     "v1": "Açık mutfak · robata közü ortada",

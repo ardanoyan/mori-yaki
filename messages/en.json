@@ -2,10 +2,6 @@
   "Intro": {
     "skip": "Skip"
   },
-  "Woven": {
-    "label": "壱 · concept",
-    "title": "fire and sea"
-  },
   "FireSea": {
     "fireKicker": "Fire · Ocakbaşı",
     "fireTitle": "It starts with fire.",
@@ -54,21 +50,14 @@
     "eyebrow": "Menu",
     "title": "A few lines from the table.",
     "cta": "Full menu",
-    "c1": "Starters",
-    "c2": "Sushi & Rolls",
-    "c3": "Robata Skewers",
-    "c4": "Mains",
-    "c5": "Drinks",
-    "rSea": "From Sea",
-    "rChicken": "Chicken",
-    "rMeat": "Meat",
-    "rVeg": "Vegetable"
+    "pageTitle": "Fire and sea, one menu.",
+    "pageLead": "Skewers sealed over binchotan coal, sushi shaped by hand, one by one. All on one page.",
+    "priceNote": "All prices in Turkish lira (₺)."
   },
   "Atmosphere": {
     "eyebrow": "Atmosphere",
     "title": "When the night sets in.",
     "lead": "The open kitchen's coal meets live music and a DJ. As calm as a lunch break, as alive as a Friday night. Right above the Bosphorus, in Sarıyer.",
-    "s1": "Guest rating",
     "s2": "Days open",
     "s3": "Doors open",
     "v1": "Open kitchen · robata coal at the centre",

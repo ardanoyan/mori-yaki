@@ -585,6 +585,98 @@
     font-weight: 300;
   }
 
+  /* ---------- full menu page ---------- */
+  .menu-pricenote {
+    margin-top: clamp(28px, 4vh, 40px);
+    color: var(--ash);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+  .mfull {
+    margin-top: clamp(28px, 4vh, 44px);
+    max-width: 760px;
+  }
+  .mcat {
+    margin-bottom: clamp(40px, 6vh, 72px);
+  }
+  .m-cathead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.7rem;
+  }
+  .m-cathead h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    color: var(--washi);
+    line-height: 1.1;
+  }
+  .m-cathead .jp {
+    font-family: var(--font-jp);
+    color: #efe7da33;
+    font-size: 1.1rem;
+  }
+  .m-catnote {
+    color: var(--ash);
+    font-size: 0.82rem;
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+  .m-group {
+    margin-top: 1.2rem;
+  }
+  .m-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--sea-bright);
+    margin: 1.2rem 0 0.1rem;
+  }
+  .m-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .m-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0.15rem 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px dashed #3a2f2840;
+  }
+  .m-item:last-child {
+    border-bottom: 0;
+  }
+  .m-nm {
+    color: var(--washi);
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+  .m-item.sig .m-nm::after {
+    content: "火";
+    font-family: var(--font-jp);
+    color: var(--ember-bright);
+    font-size: 0.72rem;
+    margin-left: 0.45rem;
+    vertical-align: 0.1em;
+  }
+  .m-pr {
+    color: var(--ember-bright);
+    font-variant-numeric: tabular-nums;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .m-ds {
+    grid-column: 1 / 2;
+    color: #9d8f8099;
+    font-size: 0.85rem;
+    font-weight: 300;
+  }
+
   /* ---------- atmosphere ---------- */
   .atmo-inner {
     display: grid;

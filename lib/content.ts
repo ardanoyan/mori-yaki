@@ -30,56 +30,108 @@ export const signatureItems: SignatureItem[] = [
   { kanji: "辛", name: "Acılı Bonfile", desc: { tr: "Susamlı, acı", en: "Sesame, spicy" }, img: spicyGlazed, alt: { tr: "Acılı sırlı bonfile", en: "Spicy glazed tenderloin" } },
 ];
 
-export type Dish = { name: string; desc: Bi; sig?: boolean };
+// Single source of truth for the menu (home teaser + full /menu page).
+// Prices in Turkish lira. Names stay as written; descriptions are bilingual.
+export type MenuItem = { name: string; price: number; desc?: Bi; sig?: boolean };
+export type MenuGroup = { title: Bi; items: MenuItem[] };
+export type MenuCategory = {
+  id: string;
+  jp: string;
+  title: Bi;
+  note: Bi;
+  items?: MenuItem[];
+  groups?: MenuGroup[];
+};
 
-export const menuColumns: { key: "c1" | "c2" | "c4" | "c5"; jp: string; dishes: Dish[] }[] = [
+export const fullMenu: MenuCategory[] = [
   {
-    key: "c1",
+    id: "mezeler",
     jp: "前菜",
-    dishes: [
-      { name: "Edamame", desc: { tr: "tütsülenmiş kaya tuzu", en: "smoked rock salt" } },
-      { name: "Crab Balls", desc: { tr: "yengeç, çıtır", en: "crab, crisp" }, sig: true },
-      { name: "Atom", desc: { tr: "shishito biberi", en: "shishito pepper" } },
-      { name: "İkuralı Somon Dip", desc: { tr: "somon havyarı", en: "salmon roe" } },
-      { name: "Ördek Gyoza", desc: { tr: "hoisin sos", en: "hoisin sauce" } },
+    title: { tr: "Mezeler", en: "Starters" },
+    note: { tr: "başlangıçlar, paylaşılır", en: "to begin, to share" },
+    items: [
+      { name: "Edamame", price: 180, desc: { tr: "tütsülenmiş kaya tuzu", en: "smoked rock salt" } },
+      { name: "Crab Balls", price: 240, sig: true, desc: { tr: "yengeç, çıtır", en: "crab, crisp" } },
+      { name: "Atom", price: 220, desc: { tr: "shishito biberi, tempura", en: "shishito pepper, tempura" } },
+      { name: "İkuralı Somon Dip", price: 280, desc: { tr: "somon havyarı, krema", en: "salmon roe, cream" } },
+      { name: "Ördek Gyoza", price: 260, desc: { tr: "hoisin sos", en: "hoisin sauce" } },
     ],
   },
   {
-    key: "c2",
+    id: "susi",
     jp: "寿司",
-    dishes: [
-      { name: "Mori Roll", desc: { tr: "imza, ocak dokunuşu", en: "signature, grill touch" }, sig: true },
-      { name: "Ebi Snow", desc: { tr: "karides, kar", en: "prawn, snow" }, sig: true },
-      { name: "Volcano Roll", desc: { tr: "ateşli, acı", en: "fiery, spicy" } },
-      { name: "Spicy Tuna Maki", desc: { tr: "ton, jalapeno", en: "tuna, jalapeno" } },
-      { name: "Et Nigiri", desc: { tr: "mühürlenmiş et", en: "seared beef" } },
+    title: { tr: "Suşi & Roller", en: "Sushi & Rolls" },
+    note: { tr: "usta elinde, tek tek", en: "by hand, one by one" },
+    items: [
+      { name: "Mori Roll", price: 360, sig: true, desc: { tr: "imza roll, ocak dokunuşu", en: "signature roll, grill touch" } },
+      { name: "Ebi Snow", price: 340, sig: true, desc: { tr: "karides, kar gibi", en: "prawn, like snow" } },
+      { name: "Volcano Roll", price: 330, desc: { tr: "ateşli, acı", en: "fiery, spicy" } },
+      { name: "Spicy Tuna Maki", price: 310, desc: { tr: "ton, jalapeno", en: "tuna, jalapeño" } },
+      { name: "Et Nigiri", price: 290, desc: { tr: "mühürlenmiş et, 2 adet", en: "seared beef, 2 pieces" } },
     ],
   },
   {
-    key: "c4",
+    id: "robata",
+    jp: "炭火串",
+    title: { tr: "Robata Şişler", en: "Robata Skewers" },
+    note: { tr: "binchotan közünde", en: "over binchotan coal" },
+    groups: [
+      {
+        title: { tr: "Denizden", en: "From the Sea" },
+        items: [
+          { name: "Levrek", price: 180 },
+          { name: "Somon", price: 190 },
+          { name: "Karides", price: 210 },
+        ],
+      },
+      {
+        title: { tr: "Tavuk", en: "Chicken" },
+        items: [
+          { name: "Teriyaki Tavuk", price: 160 },
+          { name: "Yuzu Tavuk", price: 170 },
+          { name: "Kanat", price: 150 },
+        ],
+      },
+      {
+        title: { tr: "Et", en: "Meat" },
+        items: [
+          { name: "Teriyaki Bonfile", price: 320 },
+          { name: "Şaşlık", price: 280 },
+          { name: "Miso Patlıcan Kebabı", price: 240, sig: true },
+        ],
+      },
+      {
+        title: { tr: "Sebze", en: "Vegetable" },
+        items: [
+          { name: "Mantar", price: 140 },
+          { name: "Shishito", price: 130 },
+          { name: "Miso Patlıcan", price: 150 },
+        ],
+      },
+    ],
+  },
+  {
+    id: "ana",
     jp: "主菜",
-    dishes: [
-      { name: "Teriyaki Somon", desc: { tr: "ızgara, teriyaki", en: "grilled, teriyaki" } },
-      { name: "Acılı Bonfile", desc: { tr: "susamlı, acı", en: "sesame, spicy" }, sig: true },
-      { name: "Teriyaki Dana Kaburga", desc: { tr: "tatlı patates püresi", en: "sweet potato puree" } },
-      { name: "Yarım Ördek", desc: { tr: "krep, hoisin", en: "crepe, hoisin" }, sig: true },
+    title: { tr: "Ana Yemekler", en: "Mains" },
+    note: { tr: "ocaktan, doyurucu", en: "from the grill, hearty" },
+    items: [
+      { name: "Teriyaki Somon", price: 520, desc: { tr: "ızgara, teriyaki", en: "grilled, teriyaki" } },
+      { name: "Acılı Bonfile", price: 620, sig: true, desc: { tr: "susamlı, acı", en: "sesame, spicy" } },
+      { name: "Teriyaki Dana Kaburga", price: 680, desc: { tr: "tatlı patates püresi", en: "sweet potato puree" } },
+      { name: "Yarım Ördek", price: 760, sig: true, desc: { tr: "krep, hoisin", en: "crepe, hoisin" } },
     ],
   },
   {
-    key: "c5",
+    id: "ickiler",
     jp: "飲物",
-    dishes: [
-      { name: "İmza Kokteyller", desc: { tr: "matcha, yuzu", en: "matcha, yuzu" } },
-      { name: "Viski Seçkisi", desc: { tr: "single malt", en: "single malt" } },
-      { name: "Sake", desc: { tr: "sıcak / soğuk", en: "hot / cold" } },
-      { name: "Japon Birası", desc: { tr: "draft", en: "draft" } },
+    title: { tr: "İçkiler", en: "Drinks" },
+    note: { tr: "ateş ve deniz yanında", en: "alongside fire and sea" },
+    items: [
+      { name: "İmza Kokteyller", price: 320, desc: { tr: "matcha, yuzu, sakura", en: "matcha, yuzu, sakura" } },
+      { name: "Viski Seçkisi", price: 420, desc: { tr: "single malt", en: "single malt" } },
+      { name: "Sake", price: 260, desc: { tr: "sıcak / soğuk", en: "hot / cold" } },
+      { name: "Japon Birası", price: 180, desc: { tr: "draft", en: "draft" } },
     ],
   },
-];
-
-export const robataRows: { catKey: "rSea" | "rChicken" | "rMeat" | "rVeg"; items: string }[] = [
-  { catKey: "rSea", items: "Levrek · Somon · Karides" },
-  { catKey: "rChicken", items: "Teriyaki Tavuk · Yuzu Tavuk · Kanat" },
-  { catKey: "rMeat", items: "Teriyaki Bonfile · Şaşlık · Miso Patlıcan Kebabı 火" },
-  { catKey: "rVeg", items: "Mantar · Shishito · Miso Patlıcan" },
 ];

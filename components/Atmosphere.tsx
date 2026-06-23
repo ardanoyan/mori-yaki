@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 import Reveal from "./motion/Reveal";
 import MaskText from "./motion/MaskText";
-import CountUp from "./motion/CountUp";
 import DragonBackdrop from "./motion/DragonBackdrop";
 
 export default function Atmosphere() {
@@ -29,14 +28,6 @@ export default function Atmosphere() {
             {t("lead")}
           </Reveal>
           <Reveal className="stat-row" as="div">
-            <div className="stat">
-              <div className="v">
-                <em>
-                  <CountUp value={4.6} />
-                </em>
-              </div>
-              <div className="k">{t("s1")}</div>
-            </div>
             <div className="stat">
               <div className="v">
                 6<em>/7</em>
