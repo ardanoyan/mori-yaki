@@ -47,6 +47,15 @@ export default function Header() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
@@ -109,6 +118,9 @@ export default function Header() {
               onClick={() => setOpen(false)}
             />
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={t("menuLabel")}
               className="absolute right-0 top-0 flex h-full w-[82%] max-w-sm flex-col bg-sumi-2 px-7 pb-10 pt-6"
               initial={{ x: reduced ? 0 : "100%" }}
               animate={{ x: 0 }}
