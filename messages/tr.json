@@ -99,7 +99,8 @@
     "btn": "Talebi gönder",
     "btnSent": "Talebiniz alındı",
     "guestsUnit": "kişi",
-    "guestsPlus": "6+ kişi"
+    "guestsPlus": "6+ kişi",
+    "sentNote": "WhatsApp açıldı. Mesajı göndererek rezervasyonunu tamamla."
   },
   "Footer": {
     "rights": "Mori Yaki · Japon Ocakbaşı & Suşi · Sarıyer / İstanbul",

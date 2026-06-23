@@ -932,6 +932,13 @@
     justify-content: center;
     margin-top: 0.5rem;
   }
+  .res-status {
+    margin-top: 0.9rem;
+    min-height: 1.2em;
+    font-size: 0.82rem;
+    color: var(--sea-bright);
+    text-align: center;
+  }
 }
 
 @layer utilities {

@@ -99,7 +99,8 @@
     "btn": "Send request",
     "btnSent": "Request received",
     "guestsUnit": "guests",
-    "guestsPlus": "6+ guests"
+    "guestsPlus": "6+ guests",
+    "sentNote": "WhatsApp opened. Send the message to complete your reservation."
   },
   "Footer": {
     "rights": "Mori Yaki · Japanese Ocakbaşı & Sushi · Sarıyer / İstanbul",

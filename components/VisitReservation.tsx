@@ -1,19 +1,45 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import Reveal from "./motion/Reveal";
 import MaskText from "./motion/MaskText";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 
 /**
- * Visit info + reservation request. Phase 5 wires the form to /api/reserve
- * (Resend) and adds the prefilled WhatsApp deep link as the primary path.
+ * Visit info + reservation request. The form is a real path today: it builds a
+ * prefilled WhatsApp message from the fields and opens the chat (no backend
+ * needed). A hidden honeypot drops bots. A future phase can add /api/reserve.
  */
 export default function VisitReservation() {
   const t = useTranslations("Visit");
   const r = useTranslations("Reserve");
+  const b = useTranslations("Bar");
   const [sent, setSent] = useState(false);
+  const dateRef = useRef<HTMLInputElement>(null);
+
+  // Block past dates without touching React state (avoids a hydration mismatch
+  // between the build-time and client "today").
+  useEffect(() => {
+    if (dateRef.current) {
+      dateRef.current.min = new Date().toISOString().slice(0, 10);
+    }
+  }, []);
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    // Honeypot: real users never fill this hidden field.
+    if (data.get("company")) return;
+    const name = String(data.get("name") || "");
+    const date = String(data.get("date") || "");
+    const guests = String(data.get("guests") || "");
+    const phone = String(data.get("phone") || "");
+    const msg = `${b("whatsappMessage")}\n\n${r("name")}: ${name}\n${r("date")}: ${date}\n${r("guests")}: ${guests}\n${r("phone")}: ${phone}`;
+    window.open(whatsappLink(msg), "_blank", "noopener,noreferrer");
+    setSent(true);
+  }
 
   return (
     <section className="band" id="ziyaret">
@@ -70,17 +96,14 @@ export default function VisitReservation() {
           <Reveal className="res-card" as="div">
             <h3>{r("title")}</h3>
             <p>{r("p")}</p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSent(true);
-              }}
-            >
+            <form onSubmit={handleSubmit}>
               <div className="field">
                 <label htmlFor="res-name">{r("name")}</label>
                 <input
                   id="res-name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
                   placeholder={r("namePh")}
                   required
                 />
@@ -88,11 +111,21 @@ export default function VisitReservation() {
               <div className="grid2">
                 <div className="field">
                   <label htmlFor="res-date">{r("date")}</label>
-                  <input id="res-date" type="date" required />
+                  <input
+                    id="res-date"
+                    name="date"
+                    type="date"
+                    ref={dateRef}
+                    required
+                  />
                 </div>
                 <div className="field">
                   <label htmlFor="res-guests">{r("guests")}</label>
-                  <select id="res-guests" defaultValue={`2 ${r("guestsUnit")}`}>
+                  <select
+                    id="res-guests"
+                    name="guests"
+                    defaultValue={`2 ${r("guestsUnit")}`}
+                  >
                     <option>2 {r("guestsUnit")}</option>
                     <option>3 {r("guestsUnit")}</option>
                     <option>4 {r("guestsUnit")}</option>
@@ -105,14 +138,37 @@ export default function VisitReservation() {
                 <label htmlFor="res-phone">{r("phone")}</label>
                 <input
                   id="res-phone"
+                  name="phone"
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  pattern="[0-9+()\s]{7,}"
+                  title={r("phone")}
                   placeholder="05__ ___ __ __"
                   required
                 />
               </div>
+              {/* Honeypot: visually hidden, off the tab order. */}
+              <input
+                type="text"
+                name="company"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: "-9999px",
+                  width: 1,
+                  height: 1,
+                  opacity: 0,
+                }}
+              />
               <button className="btn" type="submit">
                 {sent ? `${r("btnSent")} 火` : `${r("btn")} 火`}
               </button>
+              <p className="res-status" role="status" aria-live="polite">
+                {sent ? r("sentNote") : ""}
+              </p>
             </form>
           </Reveal>
         </div>
