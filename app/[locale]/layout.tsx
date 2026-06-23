@@ -31,7 +31,8 @@ const shippori = Shippori_Mincho({
   preload: false,
 });
 
-const SITE_URL = "https://moriyaki.com";
+// Live deployment domain. Switch to the final custom domain once it is live.
+const SITE_URL = "https://mori-yaki-arda-bruno-projects.vercel.app";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -57,6 +58,12 @@ export async function generateMetadata({
       description: t("homeDescription"),
       type: "website",
       locale: locale === "tr" ? "tr_TR" : "en_US",
+      siteName: "Mori Yaki",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("homeTitle"),
+      description: t("homeDescription"),
     },
   };
 }
