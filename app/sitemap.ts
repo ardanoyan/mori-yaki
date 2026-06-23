@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 const BASE = "https://mori-yaki-arda-bruno-projects.vercel.app";
 
 // Public, finished routes only (placeholder routes are intentionally omitted).
-const paths = ["", "/menu", "/hikaye", "/lokasyonlar"];
+const paths = ["", "/menu", "/hikaye", "/lokasyonlar", "/rezervasyon", "/iletisim"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((path) => ({

@@ -22,7 +22,8 @@
     "menuLabel": "Menü",
     "close": "Kapat",
     "home": "Mori Yaki, ana sayfa",
-    "locations": "Lokasyonlar"
+    "locations": "Lokasyonlar",
+    "contact": "İletişim"
   },
   "Hero": {
     "eyebrow": "İstanbul'un ilk Japon ocakbaşı · Sarıyer",
@@ -102,7 +103,10 @@
     "btnSent": "Talebiniz alındı",
     "guestsUnit": "kişi",
     "guestsPlus": "6+ kişi",
-    "sentNote": "WhatsApp açıldı. Mesajı göndererek rezervasyonunu tamamla."
+    "sentNote": "WhatsApp açıldı. Mesajı göndererek rezervasyonunu tamamla.",
+    "branch": "Şube",
+    "pageTitle": "Masanı ayır.",
+    "pageLead": "Birkaç saniye sürer. Formu doldur, WhatsApp üzerinden bize ulaşsın; en kısa sürede dönüş yapalım."
   },
   "Footer": {
     "rights": "Mori Yaki · Japon Ocakbaşı & Suşi · Sarıyer / İstanbul",
@@ -176,5 +180,10 @@
     "call": "Ara",
     "whatsapp": "WhatsApp",
     "mapAlt": "Harita"
+  },
+  "Contact": {
+    "eyebrow": "İletişim",
+    "title": "Bize ulaşın.",
+    "lead": "Rezervasyon, soru ve iş birlikleri için en hızlı yol WhatsApp. Telefon, harita ve sosyal hesaplarımız aşağıda."
   }
 }

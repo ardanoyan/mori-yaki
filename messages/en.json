@@ -22,7 +22,8 @@
     "menuLabel": "Menu",
     "close": "Close",
     "home": "Mori Yaki, home",
-    "locations": "Locations"
+    "locations": "Locations",
+    "contact": "Contact"
   },
   "Hero": {
     "eyebrow": "Istanbul's first Japanese ocakbaşı · Sarıyer",
@@ -102,7 +103,10 @@
     "btnSent": "Request received",
     "guestsUnit": "guests",
     "guestsPlus": "6+ guests",
-    "sentNote": "WhatsApp opened. Send the message to complete your reservation."
+    "sentNote": "WhatsApp opened. Send the message to complete your reservation.",
+    "branch": "Branch",
+    "pageTitle": "Reserve your table.",
+    "pageLead": "Takes a few seconds. Fill the form and it reaches us on WhatsApp; we will get back to you shortly."
   },
   "Footer": {
     "rights": "Mori Yaki · Japanese Ocakbaşı & Sushi · Sarıyer / İstanbul",
@@ -176,5 +180,10 @@
     "call": "Call",
     "whatsapp": "WhatsApp",
     "mapAlt": "Map"
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Get in touch.",
+    "lead": "WhatsApp is the fastest way for reservations, questions and collaborations. Phone, map and socials are below."
   }
 }

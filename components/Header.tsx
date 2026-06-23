@@ -82,7 +82,7 @@ export default function Header() {
         <div className="hidden items-center gap-4 md:flex">
           <LangSwitch />
           <Link
-            href="/#rezervasyon"
+            href="/rezervasyon"
             className="rounded-full bg-ember px-5 py-2 text-sm font-semibold text-sumi transition-colors hover:bg-ember-bright"
           >
             {t("reserve")}
@@ -155,7 +155,7 @@ export default function Header() {
               <div className="mt-auto flex flex-col gap-4">
                 <LangSwitch compact />
                 <Link
-                  href="/#rezervasyon"
+                  href="/rezervasyon"
                   onClick={() => setOpen(false)}
                   className="rounded-full bg-ember px-6 py-3 text-center text-sm font-semibold text-sumi"
                 >

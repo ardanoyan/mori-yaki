@@ -28,6 +28,9 @@ export default function Footer() {
                 {t(l.key)}
               </Link>
             ))}
+            <Link href="/iletisim" className="hover:text-washi">
+              {t("contact")}
+            </Link>
             <a
               href={site.instagram}
               target="_blank"
