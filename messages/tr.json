@@ -21,7 +21,8 @@
     "reserve": "Rezervasyon",
     "menuLabel": "Menü",
     "close": "Kapat",
-    "home": "Mori Yaki, ana sayfa"
+    "home": "Mori Yaki, ana sayfa",
+    "locations": "Lokasyonlar"
   },
   "Hero": {
     "eyebrow": "İstanbul'un ilk Japon ocakbaşı · Sarıyer",
@@ -83,7 +84,7 @@
     "addr": "Adres",
     "dir": "Yol tarifi al",
     "hours": "Saatler",
-    "hoursValue": "Salı – Pazar · 16:00 – geç",
+    "hoursValue": "Salı–Perşembe 16:00–00:00 · Cuma–Cumartesi 13:00–01:00 · Pazar 13:00–22:00",
     "closed": "Pazartesi kapalı",
     "contact": "İletişim",
     "wa": "WhatsApp ile de rezervasyon",
@@ -163,5 +164,17 @@
     "homeDescription": "İstanbul'un ilk Japon ocakbaşı konsepti. Binchotan közünde mühürlenen deniz ürünleri ve usta ellerde şekillenen suşi. Sarıyer.",
     "storyTitle": "Hikaye · Mori Yaki",
     "storyDescription": "Köz, açık mutfak ve şefin eli. Binchotan ateşinde robata ve usta ellerde suşi. Mori Yaki'nin hikayesi."
+  },
+  "Locations": {
+    "eyebrow": "Lokasyonlar",
+    "title": "Bizi nerede bulursunuz.",
+    "lead": "Mori Yaki, İstanbul. Adres, çalışma saatleri ve yol tarifi aşağıda.",
+    "address": "Adres",
+    "directions": "Yol tarifi",
+    "hours": "Saatler",
+    "closed": "Kapalı",
+    "call": "Ara",
+    "whatsapp": "WhatsApp",
+    "mapAlt": "Harita"
   }
 }

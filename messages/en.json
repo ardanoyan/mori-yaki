@@ -21,7 +21,8 @@
     "reserve": "Reserve",
     "menuLabel": "Menu",
     "close": "Close",
-    "home": "Mori Yaki, home"
+    "home": "Mori Yaki, home",
+    "locations": "Locations"
   },
   "Hero": {
     "eyebrow": "Istanbul's first Japanese ocakbaşı · Sarıyer",
@@ -83,7 +84,7 @@
     "addr": "Address",
     "dir": "Get directions",
     "hours": "Hours",
-    "hoursValue": "Tuesday – Sunday · 16:00 – late",
+    "hoursValue": "Tue–Thu 16:00–00:00 · Fri–Sat 13:00–01:00 · Sun 13:00–22:00",
     "closed": "Closed on Monday",
     "contact": "Contact",
     "wa": "Reservations via WhatsApp too",
@@ -163,5 +164,17 @@
     "homeDescription": "Istanbul's first Japanese ocakbaşı concept. Seafood seared over binchotan coal and sushi shaped by master hands. Sarıyer.",
     "storyTitle": "Story · Mori Yaki",
     "storyDescription": "Coal, the open kitchen and the chef's hand. Robata over binchotan fire and sushi by master hands. The Mori Yaki story."
+  },
+  "Locations": {
+    "eyebrow": "Locations",
+    "title": "Where to find us.",
+    "lead": "Mori Yaki, Istanbul. Address, hours and directions below.",
+    "address": "Address",
+    "directions": "Get directions",
+    "hours": "Hours",
+    "closed": "Closed",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "mapAlt": "Map"
   }
 }

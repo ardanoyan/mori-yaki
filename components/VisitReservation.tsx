@@ -59,7 +59,7 @@ export default function VisitReservation() {
             <div className="info-row">
               <div className="k">{t("addr")}</div>
               <div className="v">
-                FSM Mah. Atatürk Cd. No:9/4
+                FSM Mah. Atatürk Cd. No:9/4, Armutlu
                 <br />
                 34470 Sarıyer / İstanbul
                 <small>

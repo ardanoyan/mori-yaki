@@ -11,46 +11,37 @@ import Atmosphere from "@/components/Atmosphere";
 import PhotoStrip from "@/components/PhotoStrip";
 import TheList from "@/components/TheList";
 import VisitReservation from "@/components/VisitReservation";
-import { site } from "@/lib/site";
+import { locations } from "@/lib/locations";
 
 const SITE_URL = "https://mori-yaki-arda-bruno-projects.vercel.app";
 
-// Restaurant structured data. Closing time ("late") needs client confirmation.
-const jsonLd = {
+// Restaurant structured data, one node per real branch. Hours from lib/locations.
+const jsonLd = locations.map((loc) => ({
   "@context": "https://schema.org",
   "@type": "Restaurant",
-  name: "Mori Yaki",
+  name: locations.length > 1 ? `Mori Yaki ${loc.name.en}` : "Mori Yaki",
   servesCuisine: ["Japanese", "Sushi", "Robatayaki"],
   priceRange: "$$$",
   url: SITE_URL,
   hasMenu: `${SITE_URL}/menu`,
   image: `${SITE_URL}/opengraph-image`,
-  telephone: site.phoneHref.replace("tel:", ""),
+  telephone: loc.phoneHref.replace("tel:", ""),
   address: {
     "@type": "PostalAddress",
-    streetAddress: "FSM Mah. Atatürk Cd. No:9/4",
+    streetAddress: "FSM Mah. Atatürk Cd. No:9/4, Armutlu",
     addressLocality: "Sarıyer",
     addressRegion: "İstanbul",
     postalCode: "34470",
     addressCountry: "TR",
   },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "16:00",
-      closes: "00:00",
-    },
-  ],
-  sameAs: [site.instagram],
-};
+  openingHoursSpecification: loc.schemaHours.map((s) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: s.dayOfWeek,
+    opens: s.opens,
+    closes: s.closes,
+  })),
+  sameAs: [loc.instagram],
+}));
 
 export default async function Home({
   params,

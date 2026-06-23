@@ -10,9 +10,9 @@ export const site = {
   whatsapp: "905330361697", // confirm with client that this matches phone
   email: "moriyakiistanbul@gmail.com",
   instagram: "https://www.instagram.com/moriistanbul/",
-  addressTr: "FSM Mah. Atatürk Cd. No:9/4, 34470, Sarıyer / İstanbul",
-  addressEn: "FSM Mah. Ataturk Cd. No:9/4, 34470, Sariyer / Istanbul",
-  mapUrl: "https://maps.google.com/?q=Mori+Yaki+Sariyer+Istanbul",
+  addressTr: "FSM Mah. Atatürk Cd. No:9/4, Armutlu, 34470 Sarıyer / İstanbul",
+  addressEn: "FSM Mah. Ataturk Cd. No:9/4, Armutlu, 34470 Sariyer / Istanbul",
+  mapUrl: "https://share.google/gFAZztP2L5O0LdP0d",
 } as const;
 
 /**
@@ -23,8 +23,8 @@ export const site = {
  */
 export const nav = [
   { href: "/hikaye", key: "story" },
-  { href: "/#imza", key: "signature" },
   { href: "/menu", key: "menu" },
+  { href: "/lokasyonlar", key: "locations" },
   { href: "/#atmosfer", key: "atmosphere" },
   { href: "/#ziyaret", key: "visit" },
 ] as const;
