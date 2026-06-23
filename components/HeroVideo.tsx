@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -70,6 +70,20 @@ function HeroClip({
   y: MotionValue<number>;
 }) {
   const base = `/assets/video/tiles/${tile.key}`;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    if (reduced) return;
+    const v = videoRef.current;
+    if (!v) return;
+    const tryPlay = () => v.play().catch(() => {});
+    tryPlay();
+    // Safari throttles multi-video autoplay; nudge again once data is in.
+    v.addEventListener("loadeddata", tryPlay);
+    return () => v.removeEventListener("loadeddata", tryPlay);
+  }, [reduced]);
+
   return (
     <motion.div
       variants={reduced ? undefined : tileVar}
@@ -80,22 +94,25 @@ function HeroClip({
         className="relative h-full w-full"
         style={{ background: TONE_FALLBACK[tile.tone] }}
       >
-        {reduced ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={`${base}.jpg`}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        ) : (
+        {/* Poster still is the always-visible base so a tile is never black. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${base}.jpg`}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        {!reduced && (
           <video
+            ref={videoRef}
             autoPlay
             muted
             loop
             playsInline
             preload="metadata"
             poster={`${base}.jpg`}
-            className="absolute inset-0 h-full w-full object-cover"
+            onPlaying={() => setPlaying(true)}
+            className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+            style={{ opacity: playing ? 1 : 0 }}
           >
             <source src={`${base}.webm`} type="video/webm" />
             <source src={`${base}.mp4`} type="video/mp4" />
@@ -111,10 +128,16 @@ export default function HeroVideo() {
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const mobileVideoRef = useRef<HTMLVideoElement>(null);
+  const [mobilePlaying, setMobilePlaying] = useState(false);
 
   useEffect(() => {
     if (reduced) return;
-    mobileVideoRef.current?.play().catch(() => {});
+    const v = mobileVideoRef.current;
+    if (!v) return;
+    const tryPlay = () => v.play().catch(() => {});
+    tryPlay();
+    v.addEventListener("loadeddata", tryPlay);
+    return () => v.removeEventListener("loadeddata", tryPlay);
   }, [reduced]);
 
   const { scrollYProgress } = useScroll({
@@ -155,7 +178,7 @@ export default function HeroVideo() {
       ref={sectionRef}
       id="hero"
       onPointerMove={onPointerMove}
-      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pb-20 pt-24 text-center"
+      className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pb-20 pt-24 text-center"
     >
       {/* Mosaic (desktop) */}
       <motion.div
@@ -181,14 +204,14 @@ export default function HeroVideo() {
           className="absolute inset-0"
           style={{ background: TONE_FALLBACK.warm }}
         />
-        {reduced ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src="/assets/video/tiles/fire.jpg"
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        ) : (
+        {/* Poster still is the always-visible base so the hero is never black. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/video/tiles/fire.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        {!reduced && (
           <video
             ref={mobileVideoRef}
             autoPlay
@@ -197,7 +220,9 @@ export default function HeroVideo() {
             playsInline
             preload="metadata"
             poster="/assets/video/tiles/fire.jpg"
-            className="absolute inset-0 h-full w-full object-cover"
+            onPlaying={() => setMobilePlaying(true)}
+            className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+            style={{ opacity: mobilePlaying ? 1 : 0 }}
           >
             <source src="/assets/video/tiles/fire.webm" type="video/webm" />
             <source src="/assets/video/tiles/fire.mp4" type="video/mp4" />
