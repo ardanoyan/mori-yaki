@@ -42,7 +42,7 @@ export default function InkTulip({ className, sway = true }: InkTulipProps) {
       className={className}
       role="img"
       aria-label="Lale"
-      style={{ overflow: 'visible', display: 'block', width: '100%', height: 'auto' }}
+      style={{ overflow: 'visible', display: 'block', height: 'auto' }}
     >
       <motion.g
         style={{ transformBox: 'fill-box', transformOrigin: '120px 360px' }}

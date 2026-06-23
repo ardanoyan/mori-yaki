@@ -127,18 +127,6 @@ export default function HeroVideo() {
   const t = useTranslations("Hero");
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const mobileVideoRef = useRef<HTMLVideoElement>(null);
-  const [mobilePlaying, setMobilePlaying] = useState(false);
-
-  useEffect(() => {
-    if (reduced) return;
-    const v = mobileVideoRef.current;
-    if (!v) return;
-    const tryPlay = () => v.play().catch(() => {});
-    tryPlay();
-    v.addEventListener("loadeddata", tryPlay);
-    return () => v.removeEventListener("loadeddata", tryPlay);
-  }, [reduced]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -177,10 +165,10 @@ export default function HeroVideo() {
       onPointerMove={onPointerMove}
       className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pb-20 pt-24 text-center"
     >
-      {/* Mosaic (desktop) */}
+      {/* Asymmetric 3-video mosaic, shown on every viewport */}
       <motion.div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 hidden gap-2 p-2 md:grid"
+        className="absolute inset-0 -z-10 grid gap-2 p-2"
         style={{
           gridTemplateColumns: "repeat(6, 1fr)",
           gridTemplateRows: "repeat(6, 1fr)",
@@ -194,38 +182,6 @@ export default function HeroVideo() {
           <HeroClip key={tile.key} tile={tile} reduced={reduced} y={tileY[i]} />
         ))}
       </motion.div>
-
-      {/* Single cover clip (mobile) */}
-      <div className="absolute inset-0 -z-10 md:hidden" aria-hidden="true">
-        <div
-          className="absolute inset-0"
-          style={{ background: TONE_FALLBACK.warm }}
-        />
-        {/* Poster still is the always-visible base so the hero is never black. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/assets/video/tiles/fire.jpg"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        {!reduced && (
-          <video
-            ref={mobileVideoRef}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/assets/video/tiles/fire.jpg"
-            onPlaying={() => setMobilePlaying(true)}
-            className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
-            style={{ opacity: mobilePlaying ? 1 : 0 }}
-          >
-            <source src="/assets/video/tiles/fire.webm" type="video/webm" />
-            <source src="/assets/video/tiles/fire.mp4" type="video/mp4" />
-          </video>
-        )}
-      </div>
 
       {/* Legibility scrim: darken the mosaic and pool sumi behind the text. */}
       <div
