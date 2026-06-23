@@ -45,13 +45,13 @@ type Tile = {
   depth: number;
 };
 
+// A spare, editorial composition: one tall signature-flame video anchoring
+// the left, a cool pour and a warm grill stacked asymmetrically on the right.
+// Fewer, larger videos read more cinematic than a dense tile grid.
 const TILES: Tile[] = [
-  { key: "fire", area: "2 / 1 / 5 / 3", tone: "warm", depth: 0.22 },
-  { key: "grill", area: "1 / 3 / 3 / 5", tone: "warm", depth: 0.46 },
-  { key: "pour", area: "1 / 5 / 4 / 7", tone: "cool", depth: 0.12 },
-  { key: "lamp", area: "4 / 3 / 6 / 4", tone: "warm", depth: 0.6 },
-  { key: "dessert", area: "4 / 4 / 7 / 6", tone: "neutral", depth: 0.3 },
-  { key: "dining", area: "5 / 1 / 7 / 3", tone: "neutral", depth: 0.5 },
+  { key: "fire", area: "1 / 1 / 7 / 4", tone: "warm", depth: 0.16 },
+  { key: "pour", area: "1 / 4 / 4 / 7", tone: "cool", depth: 0.46 },
+  { key: "grill", area: "4 / 4 / 7 / 7", tone: "warm", depth: 0.3 },
 ];
 
 const TONE_FALLBACK: Record<Tile["tone"], string> = {
@@ -147,12 +147,9 @@ export default function HeroVideo() {
 
   // Depth parallax: one transform per tile (fixed count, hook-safe order).
   const yFire = useTransform(scrollYProgress, [0, 1], [0, TILES[0].depth * 220]);
-  const yGrill = useTransform(scrollYProgress, [0, 1], [0, TILES[1].depth * 220]);
-  const yPour = useTransform(scrollYProgress, [0, 1], [0, TILES[2].depth * 220]);
-  const yLamp = useTransform(scrollYProgress, [0, 1], [0, TILES[3].depth * 220]);
-  const yDessert = useTransform(scrollYProgress, [0, 1], [0, TILES[4].depth * 220]);
-  const yDining = useTransform(scrollYProgress, [0, 1], [0, TILES[5].depth * 220]);
-  const tileY = [yFire, yGrill, yPour, yLamp, yDessert, yDining];
+  const yPour = useTransform(scrollYProgress, [0, 1], [0, TILES[1].depth * 220]);
+  const yGrill = useTransform(scrollYProgress, [0, 1], [0, TILES[2].depth * 220]);
+  const tileY = [yFire, yPour, yGrill];
 
   // Wordmark drifts up, scales down, fades as the hero leaves.
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -90]);
@@ -236,7 +233,7 @@ export default function HeroVideo() {
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(62% 52% at 50% 50%, rgba(13,10,9,.72), rgba(13,10,9,.42) 55%, rgba(13,10,9,.26))",
+            "radial-gradient(72% 60% at 50% 48%, rgba(13,10,9,.8), rgba(13,10,9,.5) 52%, rgba(13,10,9,.32))",
         }}
       />
 
