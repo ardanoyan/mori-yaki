@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Wordmark from "./Wordmark";
-import DragonSeal from "./motion/DragonSeal";
 import { nav, site } from "@/lib/site";
 
 export default function Footer() {
@@ -14,7 +13,6 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-line pb-10 pt-[clamp(56px,8vh,90px)]">
-      <DragonSeal caption="炉端 · 焼 · sarıyer" />
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div className="flex items-center gap-3">

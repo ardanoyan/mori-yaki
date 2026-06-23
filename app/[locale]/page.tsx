@@ -1,8 +1,7 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import HeroVideo from "@/components/HeroVideo";
 import Marquee from "@/components/Marquee";
-import WovenHeading from "@/components/motion/WovenHeading";
 import InkTulip from "@/components/motion/InkTulip";
 import ConceptDuo from "@/components/ConceptDuo";
 import MaskedVideo from "@/components/MaskedVideo";
@@ -20,13 +19,11 @@ export default async function Home({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const w = await getTranslations({ locale, namespace: "Woven" });
 
   return (
     <>
       <HeroVideo />
       <Marquee />
-      <WovenHeading label={w("label")} title={w("title")} />
       <ConceptDuo />
       <MaskedVideo />
       <SignatureGrid locale={locale} />

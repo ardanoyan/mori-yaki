@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import Reveal from "./motion/Reveal";
 import MaskText from "./motion/MaskText";
-import BirdPanel from "./motion/BirdPanel";
+import DragonBackdrop from "./motion/DragonBackdrop";
 
 /**
  * Opening-list capture. Phase 5 wires this to /api/subscribe (Resend/Sanity).
@@ -16,8 +16,13 @@ export default function TheList() {
 
   return (
     <section className="band list-band relative overflow-hidden" id="liste">
+      <DragonBackdrop
+        className="-right-[16%] top-1/2 w-[min(480px,58vw)] -translate-y-1/2 md:-right-[6%]"
+        opacity={0.06}
+        drift={56}
+        glow={false}
+      />
       <div className="wrap list-inner relative">
-        <BirdPanel caption="her dal, ocağın sessiz tarafı" />
         <Reveal className="pulse">
           <span className="dot" />
           <span>{t("pulse")}</span>
