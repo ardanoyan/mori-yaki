@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  Mori Yaki design tokens (locked, per CLAUDE.md section 2).
+  Mori Yaki design tokens (locked).
   Do not invent new colors or fonts.
 */
 @theme {

@@ -172,6 +172,6 @@ Footer note on menu: "Fiyatlarımıza KDV dahildir. Menü içeriği ve fiyatlar 
 ## Gaps to source from client (or shoot)
 
 - Hero VIDEO (robata fire close-up loop) — none available; site has stills only.
-- More signature-dish photos: only ~5 food shots; CLAUDE.md SignatureGrid wants 6.
+- More signature-dish photos: only ~5 food shots; the SignatureGrid wants 6.
 - High-res / un-scaled originals (current are WP `-scaled`, ~1200–2000px long edge).
 - Confirm WhatsApp number == phone number.
